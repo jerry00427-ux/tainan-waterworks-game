@@ -6,7 +6,7 @@
   <title>百年水道緊急修復與生態守護戰｜四年級連線版</title>
   <!-- Tone.js 音效庫 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
-  <!-- Firebase Compat SDK（與既有專案一致） -->
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -21,9 +21,6 @@
       --accent: #d97706;
       --success: #15803d;
       --danger: #b91c1c;
-      --museum: #dbeafe;
-      --garden: #dcfce7;
-      --forest: #fef3c7;
       --radius: 16px;
       --shadow: 0 8px 24px rgba(27, 42, 50, 0.08);
     }
@@ -39,11 +36,7 @@
       background: linear-gradient(135deg, #0f4c5c 0%, #0e7490 60%, #1d8a99 100%);
       color: #fff;
       padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 4px 14px rgba(15, 76, 92, 0.2);
     }
     .brand h1 { margin: 0; font-size: 1.25rem; }
@@ -52,55 +45,56 @@
     .pill {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.88rem; font-weight: 700;
     }
     .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 9px 15px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      border: none; border-radius: 11px; padding: 9px 15px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease, background 0.2s;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
-    .btn-sm { padding: 4px 8px; font-size: 0.78rem; border-radius: 8px; }
-    .container { max-width: 1400px; margin: 14px auto; padding: 0 14px 28px; }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+    .btn-sm { padding: 5px 9px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-locked {
+      background: #dcfce7 !important; color: #166534 !important; border: 2px solid #16a34a !important;
+      opacity: 1 !important; animation: popCheck 0.3s ease;
     }
+    @keyframes popCheck {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes bounceJoy {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .container { max-width: 1400px; margin: 14px auto; padding: 0 14px 28px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
     .hidden { display: none !important; }
     .center-box { max-width: 560px; margin: 28px auto; text-align: center; }
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
-    .teacher-play-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 980px) {
-      .grid-2, .teacher-play-grid { grid-template-columns: 1fr; }
-    }
+    .grid-2, .teacher-play-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 980px) { .grid-2, .teacher-play-grid { grid-template-columns: 1fr; } }
+
     .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 12px 0; }
     .team-btn {
       border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px 8px; font-weight: 800;
       background: #f8fafc; cursor: pointer; text-align: center; transition: 0.15s;
     }
-    .team-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
     .team-btn.active { border-color: var(--primary); background: #ecfeff; color: var(--primary-dark); }
     .team-btn:disabled { opacity: 0.5; cursor: not-allowed; background: #e2e8f0; }
+
     .map-wrap {
       width: 100%; border-radius: 14px; overflow: hidden;
       border: 2px solid #cbd5e1; background: #eef6f7;
-      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.05);
     }
     svg.park-map { width: 100%; height: auto; display: block; }
     .pin-group { cursor: pointer; }
@@ -109,42 +103,38 @@
     .pin-circle { stroke: #fff; stroke-width: 2.8; }
     .pin-text { font-size: 12px; font-weight: 800; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
     .pin-caption { font-size: 11px; font-weight: 800; fill: #0f172a; text-anchor: middle; pointer-events: none; }
-    /* RPG 小人平滑移動動畫 */
-    .rpg-token {
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .clue-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-    .clue-item {
-      border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #f8fafc;
+    .rpg-token { transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .rpg-bounce circle { animation: bounceJoy 0.6s ease-in-out infinite; }
+
+    .clue-tag { font-size: 0.78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+    .hint-card {
+      margin-top: 12px; border: 2px solid #bae6fd; background: #f0f9ff; border-radius: 12px; padding: 10px 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .clue-tag { font-size: 0.78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
     .visual-box {
       border: 1.5px solid #bae6fd; border-radius: 12px; background: #f0f9ff;
       padding: 10px; text-align: center; margin: 10px 0;
     }
     .visual-box img { max-width: 100%; max-height: 220px; border-radius: 8px; object-fit: cover; display: block; margin: 0 auto; }
-    .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 700; display: none; }
-    .feedback.show { display: block; }
-    .feedback.ok { background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; }
-    .feedback.err { background: #fee2e2; border: 1.5px solid #dc2626; color: #7f1d1d; }
     .opt-btn {
       width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1;
-      border-radius: 11px; padding: 10px 12px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+      border-radius: 11px; padding: 11px 13px; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+      transition: 0.15s;
     }
     .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
     .opt-btn.picked { border-color: var(--accent); background: #fffbeb; }
-    .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .opt-btn.locked-ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .opt-btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .hotspot-inner { transition: transform 0.14s ease; transform-box: fill-box; transform-origin: center; cursor: pointer; }
     .hotspot-btn:hover .hotspot-inner { transform: scale(1.16); }
-    .team-status-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+
+    .team-status-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
     .team-status-table th, .team-status-table td { border: 1px solid #cbd5e1; padding: 7px 6px; text-align: center; vertical-align: middle; }
     .team-status-table th { background: #f1f5f9; font-weight: 800; }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-wait { background: #f1f5f9; color: #475569; }
     .badge-err { background: #fee2e2; color: #991b1b; }
-    .badge-swap { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
     .badge-cap { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
     .input, .select { padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #fff; }
     .select-sm { padding: 3px 6px; font-size: 0.78rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; }
@@ -156,12 +146,8 @@
       width: 176px; height: 176px; background: #fff; border-radius: 12px;
       display: flex; align-items: center; justify-content: center; border: 1px solid #cbd5e1; padding: 6px;
     }
-    .roster-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;
-    }
-    .roster-card {
-      border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px; background: #f8fafc;
-    }
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .roster-card { border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px; background: #f8fafc; }
     .roster-card h4 { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
     .player-chip {
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -181,14 +167,79 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
       padding: 6px 10px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;
     }
-    .ctrl-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-right: 4px; }
+    .ctrl-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+
+    /* 置中浮動回饋卡 */
+    .center-toast {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 999; opacity: 0; transition: opacity 0.2s ease;
+    }
+    .center-toast.show { opacity: 1; }
+    .center-toast-card {
+      padding: 20px 30px; border-radius: 20px; font-size: 1.25rem; font-weight: 900;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28); text-align: center; max-width: 88vw;
+      border: 4px solid #fff;
+    }
+    .center-toast.ok .center-toast-card { background: #16a34a; color: #fff; animation: popCheck 0.28s ease; }
+    .center-toast.err .center-toast-card { background: #dc2626; color: #fff; animation: shakeErr 0.3s ease; }
+
+    /* 九宮格拼圖面板 */
+    .puzzle-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      width: 100%; max-width: 300px; margin: 10px auto; background: #1e293b; padding: 4px; border-radius: 12px;
+    }
+    .puzzle-tile {
+      aspect-ratio: 4/3; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.9rem; position: relative; overflow: hidden;
+      background-color: #334155; color: #cbd5e1;
+    }
+    .puzzle-tile.unlocked {
+      background-image: linear-gradient(135deg, #38bdf8, #34d399, #fbbf24);
+      color: #0f172a; animation: popCheck 0.4s ease;
+    }
+    .puzzle-tile.unlocked span { background: rgba(255,255,255,0.82); padding: 2px 6px; border-radius: 6px; font-size: 0.72rem; }
+
+    /* 結算頒獎台與紙花 */
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 950; }
+    .award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .award-card {
+      border: 2px solid #eab308; background: #fefce8; border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .bat-modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 900;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .bat-modal {
+      background: #fff; border-radius: 18px; max-width: 460px; width: 100%; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 3px solid var(--accent);
+    }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- 置中浮動回饋卡 -->
+  <div id="centerToast" class="center-toast">
+    <div id="centerToastCard" class="center-toast-card"></div>
+  </div>
+
+  <!-- 蝙蝠生態保育圖文卡彈窗 -->
+  <div id="batInfoModal" class="bat-modal-bg hidden">
+    <div class="bat-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="clue-tag" id="batModalTag">蝙蝠保育小卡</span>
+        <button class="btn btn-outline btn-sm" onclick="closeBatModal()">關閉</button>
+      </div>
+      <h3 id="batModalTitle" style="margin:4px 0 8px;">標題</h3>
+      <div id="batModalBody" style="font-size:0.96rem;line-height:1.6;color:var(--ink);"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="closeBatModal()">我讀懂了！</button>
+    </div>
+  </div>
+
   <header>
     <div class="brand">
       <h1>百年水道緊急修復與生態守護戰</h1>
-      <p>國小四年級連線協作 RPG｜教師手動控場 × 分組情報拼圖</p>
+      <p>國小四年級連線協作 RPG｜暗蓋揭示防抄 × 九宮格拼圖收集</p>
     </div>
     <div class="hud">
       <div class="pill" id="roomPill">房號：--</div>
@@ -199,7 +250,7 @@
   </header>
 
   <main class="container">
-    <!-- 教師 Google 帳號登入閘門（無白名單） -->
+    <!-- 教師登入 -->
     <section id="authGate" class="card center-box hidden">
       <h2>教師 Google 帳號登入</h2>
       <p style="color:var(--muted);">使用你的 Google 帳號登入即可建立 6 碼房間、投影 QR Code、管理分組與控場推進。</p>
@@ -207,7 +258,7 @@
       <p id="authMsg" style="color:var(--danger);font-size:0.9rem;margin-top:8px;"></p>
     </section>
 
-    <!-- 學生匿名進房閘門（必填：6 碼房號、座號、姓名） -->
+    <!-- 學生加入 -->
     <section id="studentJoinGate" class="card center-box hidden">
       <h2>加入水道巡檢任務</h2>
       <p style="color:var(--muted);">請輸入老師白板上的 6 碼房間代碼，以及你的<strong>座號</strong>與<strong>姓名</strong>。</p>
@@ -227,26 +278,26 @@
           <div>
             <h2 style="margin:0;">教師控場台（房號：<span id="tRoomCode" style="color:var(--primary);">------</span>）</h2>
             <p style="margin:4px 0 0;font-size:0.9rem;color:var(--muted);">
-              目前階段：<strong id="tPhaseLabel">LOBBY</strong>｜關卡：<strong id="tRoundLabel">0 / 7</strong>｜已連線：<strong id="tPlayerCount">0</strong> 人
+              階段：<strong id="tPhaseLabel">LOBBY</strong>｜關卡：<strong id="tRoundLabel">0 / 7</strong>｜連線：<strong id="tPlayerCount">0</strong> 人｜拼圖：<strong id="tPuzzleCount">0 / 9</strong>
             </p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <div class="ctrl-group">
-              <span class="ctrl-label">主線控場</span>
+              <span class="ctrl-label">主線流程</span>
               <button class="btn btn-primary btn-sm" id="tMainActionBtn">確定分組，預覽名單</button>
-              <button class="btn btn-outline btn-sm" id="copyStudentLinkBtn">複製進房連結</button>
+              <button class="btn btn-success btn-sm hidden" id="tRevealBtn">📣 公布本關結果</button>
+              <button class="btn btn-outline btn-sm" id="copyStudentLinkBtn">複製連結</button>
             </div>
             <div class="ctrl-group">
-              <span class="ctrl-label">特殊活動</span>
-              <button class="btn btn-accent btn-sm" id="tBonusBtn">蝙蝠隱藏關</button>
-              <button class="btn btn-accent btn-sm" id="tGuardBtn">糾察隊</button>
-              <button class="btn btn-primary btn-sm" id="tGatherBtn">水道廣場大集合</button>
+              <span class="ctrl-label">救急跳關</span>
+              <button class="btn btn-outline btn-sm" id="tBonusBtn">蝙蝠關</button>
+              <button class="btn btn-outline btn-sm" id="tGuardBtn">糾察隊</button>
+              <button class="btn btn-outline btn-sm" id="tGatherBtn">大集合結算</button>
             </div>
             <button class="btn btn-outline btn-sm" id="tLogoutBtn">登出</button>
           </div>
         </div>
 
-        <!-- 等候室專屬：QR Code + 彈性分組設定 + 隨機分組 -->
         <div id="tLobbyControls">
           <div class="qr-panel">
             <div class="qr-box" id="tQrBox">QR 載入中…</div>
@@ -264,13 +315,12 @@
                     <option value="0">不限人數</option>
                   </select>
                 </label>
-                <button class="btn btn-accent" id="tRandomTeamBtn">🎲 一鍵隨機平均分組（4 組）</button>
+                <button class="btn btn-accent" id="tRandomTeamBtn">🎲 一鍵隨機平均分組</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 分組名單大畫面（LOBBY 與 TEAM_CONFIRM 階段顯示） -->
         <div id="tRosterSection" style="margin-top:12px;">
           <div id="tUnassignedBox" class="hidden" style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:10px;margin-bottom:10px;">
             <strong style="color:#b45309;">⏳ 尚未選擇組別的學生：</strong>
@@ -280,10 +330,13 @@
         </div>
       </div>
 
-      <!-- 遊戲進行中：電子白板左右並排（左地圖＋RPG小人、右監控表＋題目預覽） -->
+      <!-- 教師端左右並排：左地圖+RPG小人、右題目+監控表+拼圖進度 -->
       <div id="tGamePlayGrid" class="teacher-play-grid hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;">電子白板同步地圖（各組 RPG 小人即時位置）</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;">電子白板同步地圖（公布結果後揭示位置）</h3>
+            <span class="clue-tag" id="tDoneCountBadge">已完成 0 / 4 組</span>
+          </div>
           <div class="map-wrap" id="teacherMapMount"></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--muted);">
             <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ef4444;margin-right:4px;"></span>1 第 1 組</span>
@@ -296,21 +349,31 @@
         <div>
           <div class="card" id="tMissionPreview"></div>
           <div class="card">
-            <h3 style="margin:0 0 6px;">各組移動狀態與情緒指標</h3>
+            <h3 style="margin:0 0 6px;">各組完成狀態與情緒指標</h3>
             <table class="team-status-table">
               <thead>
-                <tr><th>組別</th><th>組員與 👑 隊長</th><th>移動狀態</th><th>情緒指標</th><th>得分</th><th>交換冷卻</th></tr>
+                <tr><th>組別</th><th>組員與 👑 隊長</th><th>移動／作答狀態</th><th>情緒指標</th><th>得分</th></tr>
               </thead>
               <tbody id="tTeamTableBody"></tbody>
             </table>
           </div>
+          <div class="card">
+            <h3 style="margin:0 0 4px;">全班合力：百年水道九宮格紀念拼圖</h3>
+            <div class="puzzle-grid" id="tPuzzleGrid"></div>
+          </div>
         </div>
+      </div>
+
+      <!-- 教師端結算頒獎台 -->
+      <div id="tFinalAwardCard" class="card hidden" style="text-align:center;">
+        <h2 style="margin:0;color:var(--primary);">🎉 恭喜全班完成《百年水道緊急修復與生態守護戰》！</h2>
+        <p style="color:var(--muted);margin:6px 0 12px;">四組小人已在水道廣場歡呼會合，九宮格紀念拼圖也全部揭曉！</p>
+        <div class="award-grid" id="tAwardGrid"></div>
       </div>
     </section>
 
     <!-- 學生平板協作主畫面 -->
     <section id="studentRoot" class="hidden">
-      <!-- 學生等候室：自選分組 + 顯示目前各組名單 -->
       <div class="card" id="sLobbyNotice">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
           <h2 style="margin:0;">歡迎，<span id="sMyIdentity"></span>！</h2>
@@ -321,18 +384,20 @@
         <div class="roster-grid" id="sLobbyRosterGrid"></div>
       </div>
 
-      <!-- 分組確認／聚集討論大畫面 -->
       <div class="card hidden" id="sTeamConfirmBox">
         <h2 style="margin:0;color:var(--primary);text-align:center;">📋 分組名單確認，請大家先聚集討論！</h2>
         <div id="sConfirmMyGroup" style="text-align:center;font-size:1.2rem;font-weight:800;margin:12px 0;padding:12px;border-radius:12px;background:#ecfeff;border:2px solid var(--primary);"></div>
         <div class="roster-grid" id="sConfirmRosterGrid"></div>
       </div>
 
-      <!-- 遊戲主畫面 -->
       <div class="grid-2 hidden" id="sPlayArea">
         <div class="card">
-          <h3 style="margin:0 0 8px;">園區互動地圖（點擊設施定位／會合）</h3>
+          <h3 style="margin:0 0 8px;">園區互動地圖（作答時僅顯示本組小人，防互抄！）</h3>
           <div class="map-wrap" id="studentMapMount"></div>
+          <div style="margin-top:10px;">
+            <div style="font-size:0.86rem;font-weight:800;color:var(--muted);text-align:center;">🧩 百年水道紀念拼圖（已解鎖 <span id="sPuzzleCount">0</span> / 9）</div>
+            <div class="puzzle-grid" id="sPuzzleGrid"></div>
+          </div>
         </div>
 
         <div class="card">
@@ -346,26 +411,28 @@
           <div id="sClueBody" style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;"></div>
           <div id="sInteractiveBox" style="margin-top:10px;"></div>
 
-          <div id="sHandBox" style="margin-top:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:0.92rem;">本組線索卡（一鍵唸給組員聽）</strong>
-              <button class="btn btn-outline" id="sSwapBtn" style="padding:4px 10px;font-size:0.82rem;">請求跨組交換</button>
+          <!-- 選項 A：取代原本跨組交換，改為每關動態觀察提示卡＋朗讀 -->
+          <div class="hint-card">
+            <div>
+              <span class="clue-tag">💡 本關觀察提示卡</span>
+              <div id="sHintText" style="font-size:0.88rem;margin-top:4px;font-weight:700;">對照特徵與位置線索，跟組員討論後再由小隊長點擊！</div>
             </div>
-            <div class="clue-cards" id="sClueCards"></div>
+            <button class="btn btn-outline btn-sm" id="sReadHintBtn">🔊 唸給組員聽</button>
           </div>
-
-          <div class="feedback" id="sFeedback"></div>
         </div>
+      </div>
+
+      <!-- 學生端結算頒獎台 -->
+      <div id="sFinalAwardCard" class="card hidden" style="text-align:center;">
+        <h2 style="margin:0;color:var(--primary);">🎉 恭喜破關！你們是百年水道守護隊！</h2>
+        <div class="award-grid" id="sAwardGrid"></div>
       </div>
     </section>
   </main>
 
   <script>
-    // =========================================================================
-    // 1. CONFIG 區塊
-    // =========================================================================
     const CONFIG = {
-      ASSET_VERSION: "v1",
+      ASSET_VERSION: "v2",
       FIREBASE: {
         apiKey: "AIzaSyD4fFMzUv8qIGcXv1rZfmiSiXhKs9akKw0",
         authDomain: "bingo-spelling.firebaseapp.com",
@@ -376,20 +443,19 @@
         appId: "1:37531817341:web:bbdfe8ef4b22773a7c2814",
         measurementId: "G-TB936KDSN7"
       },
-      TIMING: {
-        SWAP_COOLDOWN_MS: 15000 // 保留跨組交換 15 秒冷卻
-      },
       DEFAULT_MAX_PER_TEAM: 4,
       ASSETS: {
-        aHallExterior:   "./assets/a-hall-exterior.jpg?v=1",
-        cHallPumpRoom:   "./assets/c-hall-pump-room.jpg?v=1",
-        cHallExterior:   "./assets/c-hall-exterior.jpg?v=1",
-        purification4:   "./assets/purification-4steps.jpg?v=1",
-        overviewCutaway: "./assets/waterworks-overview.jpg?v=1",
-        bHallCylinders:  "./assets/b-hall-filter-cylinders.jpg?v=1",
-        skyStairs:       "./assets/sky-stairs.jpg?v=1",
-        reservoirFort:   "./assets/reservoir-fort-bats.jpg?v=1",
-        hamanoStatue:    "./assets/hamano-statue-plaza.jpg?v=1"
+        aHallExterior:   "./assets/a-hall-exterior.jpg?v=2",
+        cHallPumpRoom:   "./assets/c-hall-pump-room.jpg?v=2",
+        cHallExterior:   "./assets/c-hall-exterior.jpg?v=2",
+        purification4:   "./assets/purification-4steps.jpg?v=2",
+        overviewCutaway: "./assets/waterworks-overview.jpg?v=2",
+        bHallCylinders:  "./assets/b-hall-filter-cylinders.jpg?v=2",
+        skyStairs:       "./assets/sky-stairs.jpg?v=2",
+        reservoirFort:   "./assets/reservoir-fort-bats.jpg?v=2",
+        hamanoStatue:    "./assets/hamano-statue-plaza.jpg?v=2",
+        waterFlow:       "./assets/water-flow.jpg?v=2",
+        batConservation: "./assets/bat-conservation.jpg?v=2"
       },
       ZONES: {
         zone_a_filter:   { label: "A館 快濾池室", x: 100, y: 115 },
@@ -405,12 +471,14 @@
       TEAM_IDS: ["T1", "T2", "T3", "T4"],
       TEAM_COLORS: { T1: "#ef4444", T2: "#2563eb", T3: "#16a34a", T4: "#d97706" },
       TEAM_LABELS: { T1: "第 1 組", T2: "第 2 組", T3: "第 3 組", T4: "第 4 組" },
+      PUZZLE_NAMES: ["階梯高度", "通氣管", "A館快濾池", "B館快濾筒", "C館唧筒", "濱野碑座", "飲濱室", "蝙蝠守護", "水源糾察"],
       MISSIONS: [
         {
           roundId: 1, targetZoneId: "zone_stairs",
           title: "第 1 站：天空的階梯有多高？（公分／公尺換算）",
           imgKey: "skyStairs", fallbackNote: "示意：往高地延伸的長階梯",
-          clue: "情報任務：這道通往高地淨水池的長階梯，若每階高度為 <strong>8 公分</strong>、示意圖共有 <strong>125 階</strong>，請問總高度是幾公尺？並請小隊長在地圖點出正確位置！",
+          hint: "提示：1 公尺＝100 公分，先算 125 × 8 是幾公分，再換成公尺；階梯在右側密林區上方！",
+          clue: "情報任務：通往高地淨水池的長階梯，若每階高度為 <strong>8 公分</strong>、示意圖共有 <strong>125 階</strong>，總高度是幾公尺？並請小隊長在地圖點出正確位置！",
           mathOptions: [
             { text: "10 公尺（125 × 8 ＝ 1000 公分 ＝ 10 公尺）", ok: true },
             { text: "100 公尺（125 × 8 ＝ 1000 公分 ＝ 100 公尺）", ok: false },
@@ -421,7 +489,8 @@
           roundId: 2, targetZoneId: "zone_bat",
           title: "第 2 站：屋頂鑄鐵通氣管（公斤計算＋公噸彩蛋）",
           imgKey: "reservoirFort", fallbackNote: "示意：天然石塊碉堡與屋頂通氣管",
-          clue: "情報任務：高地淨水池屋頂排列著鑄鐵通氣管。若某次巡檢有 <strong>50 根</strong>、每根重 <strong>40 公斤</strong>，總共重幾公斤？（提示彩蛋：1000 公斤 ＝ 1 公噸）",
+          hint: "提示：50 × 40 ＝ 2000 公斤，每 1000 公斤就是 1 公噸；高地淨水池就在階梯下方！",
+          clue: "情報任務：高地淨水池屋頂排列著鑄鐵通氣管。若某次巡檢有 <strong>50 根</strong>、每根重 <strong>40 公斤</strong>，總共重幾公斤？（1000 公斤 ＝ 1 公噸）",
           mathOptions: [
             { text: "2000 公斤（也就是 2 公噸）", ok: true },
             { text: "200 公斤（也就是 0.2 公噸）", ok: false },
@@ -432,6 +501,7 @@
           roundId: 3, targetZoneId: "zone_a_filter",
           title: "第 3 站：淨水四步驟的第一道關卡",
           imgKey: "purification4", fallbackNote: "示意：淨水四步驟剖面",
+          hint: "提示：博物館區由左至右依序是 A、B、C 三館，最先進入的是最左邊那棟！",
           clue: "情報任務：原水進入博物館區後，必須經過 <strong>混凝 → 沉澱 → 過濾 → 消毒</strong>。請小隊長在地圖點出位於博物館區最前段、負責初步快速過濾的建築！",
           mathOptions: []
         },
@@ -439,6 +509,7 @@
           roundId: 4, targetZoneId: "zone_b_cylinder",
           title: "第 4 站：西式屋架與 14 座大型快濾桶",
           imgKey: "bHallCylinders", fallbackNote: "示意：紅磚英式砌法與大型快濾筒",
+          hint: "提示：題目說它「夾在 A 館與 C 館之間」，就在博物館區正中間喔！",
           clue: "情報任務：它夾在 A 館與 C 館之間，牆面採英式砌法並用鋼條繫螺絲補強，內部保存著珍貴的快濾筒設備！請小隊長在地圖上點出它。",
           mathOptions: []
         },
@@ -446,6 +517,7 @@
           roundId: 5, targetZoneId: "zone_c_pump",
           title: "第 5 站：突發警報！乾淨水加壓送不上去",
           imgKey: "cHallPumpRoom", fallbackNote: "示意：藍色大型馬達加壓送水設備",
+          hint: "提示：前段是 A、B 館，負責最後「加壓送出」的是博物館區最右邊那一館！",
           clue: "情報任務：前段過濾都正常，但乾淨水無法加壓送到高地淨水池！請小隊長點出位於博物館區後段、負責「加壓送出」的設施。",
           mathOptions: []
         },
@@ -453,6 +525,7 @@
           roundId: 6, targetZoneId: "zone_hamano",
           title: "第 6 站：飲水思源！臺南水道設計推手",
           imgKey: "hamanoStatue", fallbackNote: "示意：紀念工程師碑座與銅牌",
+          hint: "提示：看藍色博物館區的下方中央，有個寫著「碑」字的圓圈！",
           clue: "情報任務：自來水終止了許多傳染病流行。請小隊長在地圖點出紀念「臺南水道」關鍵規劃者、位於博物館區核心節點的碑座！",
           mathOptions: []
         },
@@ -460,15 +533,24 @@
           roundId: 7, targetZoneId: "zone_drinking",
           title: "第 7 站：密林區休憩與歷史連結",
           imgKey: "cHallExterior", fallbackNote: "示意：綠蔭休憩空間",
+          hint: "提示：往黃色密林區最下方找「飲」字地標！",
           clue: "情報任務：走出紅磚建築區，想在樹蔭下補充水分休息、同時名稱呼應濱野彌四郎的地方在哪裡？請小隊長在地圖上點出來！",
           mathOptions: []
         }
       ],
-      HAND_TEMPLATE: [
-        { id: "fn_1", type: "function", label: "功能線索卡", prompt: "依「混凝→沉澱→過濾→消毒→加壓送出」順序定位", used: false },
-        { id: "hi_1", type: "history",  label: "人物歷史卡", prompt: "連結濱野彌四郎與日治衛生工程現代化貢獻", used: false },
-        { id: "sp_1", type: "space",    label: "空間生態卡", prompt: "比較博物館區（紅磚）、花園區與高地淨水池位置", used: false }
-      ],
+      BAT_CARDS: {
+        fort: { title: "① 像碉堡一樣的淨水池外觀", body: "高地淨水池用天然石塊與仿石塊砌成，牆壁又厚又堅固，讓裡面的蓄水空間維持<strong>陰涼、安靜、溫差小</strong>，剛好成為臺灣蝙蝠最喜歡白天睡覺休息的秘密基地！" },
+        pipe: { title: "② 屋頂整齊排列的鑄鐵通氣管", body: "屋頂上那一根根像小煙囪的管子叫作「鑄鐵通氣管」。它原本的功能是讓淨水池內部<strong>空氣流通、調節水壓</strong>，現在也幫助裡面的蝙蝠維持舒適的呼吸環境。" },
+        door: { title: "③ 為什麼內部不開放參觀？", body: "因為裡面棲息著許多珍貴的蝙蝠族群，如果人類隨意進入開燈或喧嘩，會嚇跑牠們！所以<strong>戶外碉堡建築歡迎參觀，但內部不對外開放</strong>，一起當生態小衛兵吧！" }
+      },
+      BAT_QUIZ: {
+        q: "🦇 讀完 3 張保育卡後的小挑戰：為了保護棲息在淨水池裡的蝙蝠，下列哪個做法是對的？",
+        options: [
+          { text: "在戶外安靜參觀，不闖入內部驚擾蝙蝠", ok: true },
+          { text: "用手電筒往通氣管裡面一直照", ok: false },
+          { text: "大聲拍打鐵門把蝙蝠叫出來拍照", ok: false }
+        ]
+      },
       WATER_GUARD_ITEMS: [
         { id: "g1", text: "工廠將有毒廢水偷排進溪流", bad: true },
         { id: "g2", text: "在保護區內放養牛豬雞鴨並排泄", bad: true },
@@ -477,9 +559,63 @@
       ]
     };
 
-    // =========================================================================
-    // 2. 共用 SVG 園區地圖與安全圖片渲染
-    // =========================================================================
+    // 固定隨機種子洗牌（同組同題順序固定、但不同組順序不同）
+    function seededShuffle(arr, seedStr) {
+      let h = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+        const j = Math.abs(h) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 置中浮動提示
+    let toastTimer = null;
+    function showCenterToast(type, htmlMsg, ms = 1900) {
+      const box = document.getElementById("centerToast");
+      const card = document.getElementById("centerToastCard");
+      box.className = `center-toast show ${type}`;
+      card.innerHTML = htmlMsg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.classList.remove("show"); }, ms);
+    }
+
+    // 彩帶紙花特效
+    function fireConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 5 + Math.random() * 6,
+        c: ["#ef4444", "#2563eb", "#16a34a", "#facc15", "#a855f7"][Math.floor(Math.random() * 5)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    // 共用 SVG 地圖
     function buildParkMapSvg(svgId) {
       return `
       <svg id="${svgId}" class="park-map" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
@@ -510,31 +646,22 @@
       </svg>`;
     }
 
-    // 修復：完全移除 onerror 內嵌字串，圖片正常時不顯示 fallbackNote，破圖才乾淨切換為 SVG
     function renderVisual(container, imgKey, fallbackText) {
       container.innerHTML = "";
       const url = CONFIG.ASSETS[imgKey] || "";
-      if (!url) {
-        appendFallbackSvg(container, fallbackText);
-        return;
-      }
+      if (!url) { appendFallbackSvg(container, fallbackText); return; }
       const img = document.createElement("img");
-      img.src = url;
-      img.alt = "現場特徵圖";
-      img.onerror = () => {
-        container.innerHTML = "";
-        appendFallbackSvg(container, fallbackText);
-      };
+      img.src = url; img.alt = "現場特徵圖";
+      img.onerror = () => { container.innerHTML = ""; appendFallbackSvg(container, fallbackText); };
       container.appendChild(img);
     }
-
     function appendFallbackSvg(container, fallbackText) {
       const wrap = document.createElement("div");
-      wrap.innerHTML = `<svg viewBox="0 0 360 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;display:block;margin:0 auto;">
-        <rect width="360" height="110" rx="10" fill="#e0f2fe"/>
-        <path d="M20 88 Q110 58 180 78 T340 68 L340 110 L20 110 Z" fill="#7dd3fc" opacity="0.6"/>
-        <rect x="65" y="38" width="70" height="44" rx="4" fill="#c2410c" opacity="0.75"/>
-        <circle cx="245" cy="58" r="22" fill="#0284c7" opacity="0.75"/>
+      wrap.innerHTML = `<svg viewBox="0 0 360 100" width="100%" height="100" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;display:block;margin:0 auto;">
+        <rect width="360" height="100" rx="10" fill="#e0f2fe"/>
+        <path d="M20 78 Q110 48 180 68 T340 58 L340 100 L20 100 Z" fill="#7dd3fc" opacity="0.65"/>
+        <rect x="65" y="32" width="70" height="44" rx="4" fill="#c2410c" opacity="0.78"/>
+        <circle cx="245" cy="52" r="20" fill="#0284c7" opacity="0.78"/>
       </svg>`;
       container.appendChild(wrap);
       if (fallbackText) {
@@ -545,14 +672,11 @@
       }
     }
 
-    // =========================================================================
-    // 3. AUDIO & QR 備援工具
-    // =========================================================================
+    // 音效
     let soundEnabled = true;
-    const audioBtn = document.getElementById("audioToggleBtn");
-    audioBtn.onclick = () => {
+    document.getElementById("audioToggleBtn").onclick = () => {
       soundEnabled = !soundEnabled;
-      audioBtn.textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
+      document.getElementById("audioToggleBtn").textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
       playSFX("click");
     };
     function playSFX(type) {
@@ -564,77 +688,37 @@
         else if (type === "ok") { synth.triggerAttackRelease("E5", "0.08"); setTimeout(() => synth.triggerAttackRelease("G5", "0.14"), 90); }
         else if (type === "err") synth.triggerAttackRelease("G3", "0.18");
         else if (type === "scan") synth.triggerAttackRelease("A5", "0.1");
-        else if (type === "walk") synth.triggerAttackRelease("D5", "0.05");
-        else if (type === "victory") {
-          ["C5","E5","G5","C6"].forEach((n, i) => setTimeout(() => synth.triggerAttackRelease(n, "0.15"), i * 110));
-        }
+        else if (type === "walk") { synth.triggerAttackRelease("D5", "0.06"); setTimeout(() => synth.triggerAttackRelease("F5", "0.06"), 90); }
+        else if (type === "reveal") { synth.triggerAttackRelease("G4", "0.1"); setTimeout(() => synth.triggerAttackRelease("C5", "0.2"), 120); }
+        else if (type === "victory") { ["C5","E5","G5","C6"].forEach((n, i) => setTimeout(() => synth.triggerAttackRelease(n, "0.16"), i * 110)); }
       } catch (e) {}
     }
 
     function renderQrCode(containerEl, url) {
       if (!containerEl) return;
       containerEl.innerHTML = "";
-      const tryCanvas = () => {
-        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-          const canvas = document.createElement("canvas");
-          window.QRCode.toCanvas(canvas, url, { width: 164, margin: 1 }, (err) => {
-            if (!err) containerEl.appendChild(canvas);
-            else fallbackImg();
-          });
-          return true;
-        }
-        return false;
-      };
-      const fallbackImg = () => {
-        const img = document.createElement("img");
-        img.alt = "QR Code";
-        img.width = 164;
-        img.height = 164;
-        img.style.borderRadius = "8px";
-        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=" + encodeURIComponent(url);
-        containerEl.innerHTML = "";
-        containerEl.appendChild(img);
-      };
-      if (!tryCanvas()) {
-        const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
-        s.onload = () => { if (!tryCanvas()) fallbackImg(); };
-        s.onerror = () => {
-          const s2 = document.createElement("script");
-          s2.src = "https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js";
-          s2.onload = () => { if (!tryCanvas()) fallbackImg(); };
-          s2.onerror = fallbackImg;
-          document.head.appendChild(s2);
-        };
-        document.head.appendChild(s);
-      }
+      const img = document.createElement("img");
+      img.alt = "QR Code"; img.width = 164; img.height = 164; img.style.borderRadius = "8px";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=" + encodeURIComponent(url);
+      containerEl.appendChild(img);
     }
 
-    function makeSeatKey(rawSeat) {
-      return String(rawSeat || "").trim().toLowerCase().replace(/[.#$[\]/\s]/g, "_");
-    }
-
-    // 找出目前人數最少的組別（不更動原隊長）
+    function makeSeatKey(rawSeat) { return String(rawSeat || "").trim().toLowerCase().replace(/[.#$[\]/\s]/g, "_"); }
     function findSmallestTeamId(allPlayers) {
       const counts = { T1: 0, T2: 0, T3: 0, T4: 0 };
-      Object.values(allPlayers || {}).forEach(p => {
-        if (p?.teamId && counts[p.teamId] !== undefined) counts[p.teamId]++;
-      });
+      Object.values(allPlayers || {}).forEach(p => { if (p?.teamId && counts[p.teamId] !== undefined) counts[p.teamId]++; });
       let best = CONFIG.TEAM_IDS[0];
-      CONFIG.TEAM_IDS.forEach(tid => {
-        if (counts[tid] < counts[best]) best = tid;
-      });
+      CONFIG.TEAM_IDS.forEach(tid => { if (counts[tid] < counts[best]) best = tid; });
       return best;
     }
 
-    // =========================================================================
-    // 4. SYNC 區塊：Firebase RTDB + players 防撞號 + 隊長制 + 情緒指標
-    // =========================================================================
+    // 狀態與 Firebase
     let fbAuth = null, fbDb = null, serverTimeOffset = 0;
     let currentRoom = null, myRole = null, currentUid = null;
     let mySeat = "", mySeatKey = "", myName = "";
-    let roomState = {}, teamsData = {}, cardsData = {}, playersData = {};
-    let cooldownTimer = null, scannedHotspots = new Set(), pickedGuards = new Set();
+    let roomState = {}, teamsData = {}, playersData = {};
+    let scannedHotspots = new Set(), pickedGuards = new Set();
+    let localBatQuizDone = false, localGuardDone = false;
 
     function getServerNow() { return Date.now() + serverTimeOffset; }
     function genRoomCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
@@ -651,33 +735,41 @@
       }
     } catch (e) {}
 
-    // 初始化雙端地圖容器
     document.getElementById("teacherMapMount").innerHTML = buildParkMapSvg("teacherParkMap");
     document.getElementById("studentMapMount").innerHTML = buildParkMapSvg("studentParkMap");
 
+    function renderPuzzleGrid(elId, unlockedCount) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = CONFIG.PUZZLE_NAMES.map((name, i) => {
+        const open = i < unlockedCount;
+        return `<div class="puzzle-tile ${open ? "unlocked" : ""}">${open ? `<span>${i+1}. ${name}</span>` : `❓ ${i+1}`}</div>`;
+      }).join("");
+    }
+
+    function renderAwards(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const sorted = CONFIG.TEAM_IDS.map(t => ({ t, score: teamsData[t]?.score || 0 })).sort((a, b) => b.score - a.score);
+      const titles = ["⚡ 閃電修復王", "🦇 蝙蝠守護神", "💧 水源糾察長", "🤝 最佳團隊獎"];
+      el.innerHTML = sorted.map((item, i) =>
+        `<div class="award-card"><div style="font-size:1.4rem;">${titles[i]}</div><div style="font-weight:900;color:${CONFIG.TEAM_COLORS[item.t]};font-size:1.15rem;margin-top:4px;">${CONFIG.TEAM_LABELS[item.t]}</div><div style="color:var(--muted);font-weight:800;">總分：${item.score} 分</div></div>`
+      ).join("");
+    }
+
     function boot() {
       const params = new URLSearchParams(location.search);
-      const urlRole = params.get("role");
-      const urlRoom = params.get("room");
-
-      if (urlRole === "student") {
+      if (params.get("role") === "student") {
         myRole = "student";
         document.getElementById("rolePill").textContent = "身分：學生";
         document.getElementById("studentJoinGate").classList.remove("hidden");
-        if (urlRoom) document.getElementById("joinRoomInput").value = urlRoom;
+        if (params.get("room")) document.getElementById("joinRoomInput").value = params.get("room");
         setupStudentJoin();
       } else {
         myRole = "teacher";
         document.getElementById("rolePill").textContent = "身分：教師端";
-        if (!fbAuth) {
-          document.getElementById("authGate").classList.remove("hidden");
-          document.getElementById("authMsg").textContent = "請先在程式碼 CONFIG.FIREBASE 填入你的專案設定！";
-          return;
-        }
         document.getElementById("authGate").classList.remove("hidden");
-        fbAuth.onAuthStateChanged(user => {
-          if (user && !user.isAnonymous) startTeacher(user);
-        });
+        fbAuth?.onAuthStateChanged(user => { if (user && !user.isAnonymous) startTeacher(user); });
         document.getElementById("googleLoginBtn").onclick = async () => {
           const provider = new firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: "select_account" });
@@ -700,27 +792,18 @@
       renderQrCode(document.getElementById("tQrBox"), studentUrl);
 
       const now = getServerNow();
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/meta`).set({
-        hostUid: currentUid, createdAt: now, expiresAt: now + 6 * 3600 * 1000, assetVersion: CONFIG.ASSET_VERSION
-      });
+      await fbDb.ref(`waterworks_rooms/${currentRoom}/meta`).set({ hostUid: currentUid, createdAt: now, expiresAt: now + 6 * 3600 * 1000 });
       await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).set({
-        roundId: 0, phase: "LOBBY", targetZoneId: "", maxPerTeam: CONFIG.DEFAULT_MAX_PER_TEAM
+        roundId: 0, phase: "LOBBY", targetZoneId: "", revealed: false, puzzleCount: 0, maxPerTeam: CONFIG.DEFAULT_MAX_PER_TEAM
       });
-      const initTeams = {}, initCards = {};
+      const initTeams = {};
       CONFIG.TEAM_IDS.forEach(t => {
-        initTeams[t] = {
-          label: CONFIG.TEAM_LABELS[t], score: 0,
-          selectedZoneId: "", currentNodeId: "zone_a_filter",
-          captainSeat: "", mood: "thinking"
-        };
-        initCards[t] = { swapUsedInRound: false, swapCooldownUntil: 0, hand: CONFIG.HAND_TEMPLATE };
+        initTeams[t] = { label: CONFIG.TEAM_LABELS[t], score: 0, selectedZoneId: "", currentNodeId: "zone_a_filter", captainSeat: "", mood: "thinking", doneInRound: false };
       });
       await fbDb.ref(`waterworks_rooms/${currentRoom}/teams`).set(initTeams);
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/cards`).set(initCards);
 
       fbDb.ref(`waterworks_rooms/${currentRoom}/state`).on("value", s => { roomState = s.val() || {}; renderTeacher(); });
       fbDb.ref(`waterworks_rooms/${currentRoom}/teams`).on("value", s => { teamsData = s.val() || {}; renderTeacher(); renderRpgCharacters("teacherParkMap"); });
-      fbDb.ref(`waterworks_rooms/${currentRoom}/cards`).on("value", s => { cardsData = s.val() || {}; renderTeacher(); });
       fbDb.ref(`waterworks_rooms/${currentRoom}/players`).on("value", s => { playersData = s.val() || {}; renderTeacher(); });
       fbDb.ref(`waterworks_rooms/${currentRoom}/events`).on("child_added", snap => handleTeacherEvent(snap.val()));
 
@@ -728,118 +811,86 @@
         navigator.clipboard?.writeText(studentUrl).catch(() => {});
         alert(`學生進房連結已複製：\n${studentUrl}`);
       };
-      document.getElementById("tMaxPerTeamSelect").onchange = (e) => {
-        fbDb.ref(`waterworks_rooms/${currentRoom}/state/maxPerTeam`).set(Number(e.target.value));
-      };
+      document.getElementById("tMaxPerTeamSelect").onchange = (e) => fbDb.ref(`waterworks_rooms/${currentRoom}/state/maxPerTeam`).set(Number(e.target.value));
       document.getElementById("tRandomTeamBtn").onclick = () => teacherRandomAssign();
       document.getElementById("tMainActionBtn").onclick = () => teacherMainAction();
+      document.getElementById("tRevealBtn").onclick = () => teacherRevealRound();
       document.getElementById("tBonusBtn").onclick = () => teacherSetPhase("BONUS_BAT");
       document.getElementById("tGuardBtn").onclick = () => teacherSetPhase("WATER_GUARD");
       document.getElementById("tGatherBtn").onclick = () => teacherSetPhase("PLAZA_GATHER");
       document.getElementById("tLogoutBtn").onclick = () => fbAuth.signOut().then(() => location.reload());
-
-      startCooldownRefresh();
     }
 
     async function teacherMainAction() {
       playSFX("click");
       const phase = roomState.phase || "LOBBY";
       if (phase === "LOBBY") await finalizeTeamsAndConfirm();
-      else await teacherAdvanceRound();
+      else if (phase === "TEAM_CONFIRM") await teacherAdvanceRound();
+      else if (phase === "CLUE_MAP") {
+        if ((roomState.roundId || 0) < CONFIG.MISSIONS.length) await teacherAdvanceRound();
+        else await teacherSetPhase("BONUS_BAT");
+      } else if (phase === "BONUS_BAT") await teacherSetPhase("WATER_GUARD");
+      else if (phase === "WATER_GUARD") await teacherSetPhase("PLAZA_GATHER");
+    }
+
+    async function teacherRevealRound() {
+      playSFX("reveal");
+      const nextPuzzle = Math.min(9, Number(roomState.puzzleCount || 0) + 1);
+      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({ revealed: true, puzzleCount: nextPuzzle });
+      showCenterToast("ok", "📣 已公布本關結果！<br/>4 組小人移動位置揭曉＋解鎖 1 塊拼圖");
     }
 
     async function teacherRandomAssign() {
       playSFX("click");
       const keys = Object.keys(playersData);
       if (!keys.length) return alert("目前還沒有學生進入等候室喔！");
-      for (let i = keys.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [keys[i], keys[j]] = [keys[j], keys[i]];
-      }
-      const updates = {};
-      const buckets = { T1: [], T2: [], T3: [], T4: [] };
-      keys.forEach((sk, idx) => {
-        const tid = CONFIG.TEAM_IDS[idx % 4];
-        buckets[tid].push(sk);
-        updates[`players/${sk}/teamId`] = tid;
-        updates[`players/${sk}/isCaptain`] = false;
-      });
+      for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
+      const updates = {}; const buckets = { T1: [], T2: [], T3: [], T4: [] };
+      keys.forEach((sk, idx) => { const tid = CONFIG.TEAM_IDS[idx % 4]; buckets[tid].push(sk); updates[`players/${sk}/teamId`] = tid; updates[`players/${sk}/isCaptain`] = false; });
       CONFIG.TEAM_IDS.forEach(tid => {
         const list = buckets[tid];
-        if (list.length > 0) {
-          const capKey = list[Math.floor(Math.random() * list.length)];
-          updates[`players/${capKey}/isCaptain`] = true;
-          updates[`teams/${tid}/captainSeat`] = capKey;
-        } else {
-          updates[`teams/${tid}/captainSeat`] = "";
-        }
+        if (list.length > 0) { const capKey = list[Math.floor(Math.random() * list.length)]; updates[`players/${capKey}/isCaptain`] = true; updates[`teams/${tid}/captainSeat`] = capKey; }
+        else updates[`teams/${tid}/captainSeat`] = "";
       });
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     }
 
     async function finalizeTeamsAndConfirm() {
       const keys = Object.keys(playersData);
-      if (!keys.length) alert("目前還沒有學生進房，確定要直接進入預覽嗎？");
-      const counts = { T1: [], T2: [], T3: [], T4: [] };
-      const unassigned = [];
-      keys.forEach(sk => {
-        const tid = playersData[sk]?.teamId;
-        if (tid && counts[tid]) counts[tid].push(sk);
-        else unassigned.push(sk);
-      });
-
+      const counts = { T1: [], T2: [], T3: [], T4: [] }; const unassigned = [];
+      keys.forEach(sk => { const tid = playersData[sk]?.teamId; if (tid && counts[tid]) counts[tid].push(sk); else unassigned.push(sk); });
       const updates = {};
       unassigned.forEach(sk => {
-        let minTid = "T1";
-        CONFIG.TEAM_IDS.forEach(tid => {
-          if (counts[tid].length < counts[minTid].length) minTid = tid;
-        });
-        counts[minTid].push(sk);
-        updates[`players/${sk}/teamId`] = minTid;
-        updates[`players/${sk}/isCaptain`] = false;
+        let minTid = "T1"; CONFIG.TEAM_IDS.forEach(tid => { if (counts[tid].length < counts[minTid].length) minTid = tid; });
+        counts[minTid].push(sk); updates[`players/${sk}/teamId`] = minTid; updates[`players/${sk}/isCaptain`] = false;
       });
-
       CONFIG.TEAM_IDS.forEach(tid => {
         const members = counts[tid];
-        const hasCap = members.some(sk => playersData[sk]?.isCaptain);
-        if (members.length > 0 && !hasCap) {
+        if (members.length > 0 && !members.some(sk => playersData[sk]?.isCaptain)) {
           const capKey = members[Math.floor(Math.random() * members.length)];
           members.forEach(sk => { updates[`players/${sk}/isCaptain`] = (sk === capKey); });
           updates[`teams/${tid}/captainSeat`] = capKey;
         }
       });
-
       updates["state/phase"] = "TEAM_CONFIRM";
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     }
 
-    // 教師手動換組（防雙隊長與無隊長保護）
     window.teacherMovePlayerTeam = async (seatKey, newTeamId) => {
-      const p = playersData[seatKey];
-      if (!p || p.teamId === newTeamId) return;
-      const oldTeamId = p.teamId;
-      const updates = {};
+      const p = playersData[seatKey]; if (!p || p.teamId === newTeamId) return;
+      const oldTeamId = p.teamId; const updates = {};
       updates[`players/${seatKey}/teamId`] = newTeamId;
       if (p.isCaptain) {
         updates[`players/${seatKey}/isCaptain`] = false;
-        if (oldTeamId && teamsData[oldTeamId]?.captainSeat === seatKey) {
-          updates[`teams/${oldTeamId}/captainSeat`] = "";
-        }
-        alert(`已將「${p.seat} ${p.name}」移至 ${CONFIG.TEAM_LABELS[newTeamId]}，並取消其原小隊長身分；請記得幫 ${CONFIG.TEAM_LABELS[oldTeamId]} 另行指定小隊長！`);
+        if (oldTeamId && teamsData[oldTeamId]?.captainSeat === seatKey) updates[`teams/${oldTeamId}/captainSeat`] = "";
+        alert(`已將「${p.seat} ${p.name}」移至 ${CONFIG.TEAM_LABELS[newTeamId]}，請記得幫 ${CONFIG.TEAM_LABELS[oldTeamId]} 另行指定小隊長！`);
       }
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     };
-
-    window.teacherKickPlayer = async (seatKey) => {
-      if (!confirm("確定要移除／釋放這個座號嗎？")) return;
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/players/${seatKey}`).remove();
-    };
-
+    window.teacherKickPlayer = async (seatKey) => { if (confirm("確定移除這個座號？")) await fbDb.ref(`waterworks_rooms/${currentRoom}/players/${seatKey}`).remove(); };
     window.teacherSetCaptain = async (seatKey, teamId) => {
       const updates = {};
-      Object.entries(playersData).forEach(([sk, p]) => {
-        if (p?.teamId === teamId) updates[`players/${sk}/isCaptain`] = (sk === seatKey);
-      });
+      Object.entries(playersData).forEach(([sk, p]) => { if (p?.teamId === teamId) updates[`players/${sk}/isCaptain`] = (sk === seatKey); });
       updates[`teams/${teamId}/captainSeat`] = seatKey;
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     };
@@ -847,58 +898,51 @@
     async function teacherAdvanceRound() {
       playSFX("click");
       const nextIdx = Number(roomState.roundId || 0);
-      if (nextIdx >= CONFIG.MISSIONS.length) {
-        teacherSetPhase("WATER_GUARD");
-        return;
-      }
+      if (nextIdx >= CONFIG.MISSIONS.length) { await teacherSetPhase("BONUS_BAT"); return; }
       const m = CONFIG.MISSIONS[nextIdx];
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({
-        roundId: m.roundId, phase: "CLUE_MAP", targetZoneId: m.targetZoneId
-      });
+      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({ roundId: m.roundId, phase: "CLUE_MAP", targetZoneId: m.targetZoneId, revealed: false });
       CONFIG.TEAM_IDS.forEach(t => {
-        fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update({ selectedZoneId: "", mood: "thinking" });
-        fbDb.ref(`waterworks_rooms/${currentRoom}/cards/${t}`).update({ swapUsedInRound: false });
+        fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update({ selectedZoneId: "", mood: "thinking", doneInRound: false });
       });
     }
 
     async function teacherSetPhase(phase) {
       playSFX("click");
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({ phase });
-      if (phase === "PLAZA_GATHER") {
-        CONFIG.TEAM_IDS.forEach(t => {
-          fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update({ mood: "thinking" });
-        });
-      }
+      const upd = { phase, revealed: false };
+      if (phase === "BONUS_BAT") upd.puzzleCount = Math.max(Number(roomState.puzzleCount || 0), 7);
+      if (phase === "WATER_GUARD") upd.puzzleCount = Math.max(Number(roomState.puzzleCount || 0), 8);
+      if (phase === "PLAZA_GATHER") { upd.puzzleCount = 9; upd.revealed = true; fireConfetti(); playSFX("victory"); }
+      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update(upd);
+      CONFIG.TEAM_IDS.forEach(t => {
+        const tu = { mood: phase === "PLAZA_GATHER" ? "happy" : "thinking", doneInRound: false };
+        if (phase === "PLAZA_GATHER") tu.currentNodeId = "zone_plaza";
+        fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update(tu);
+      });
     }
 
     function handleTeacherEvent(ev) {
       if (!ev || !ev.teamId) return;
       const tRef = fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${ev.teamId}`);
-      const cRef = fbDb.ref(`waterworks_rooms/${currentRoom}/cards/${ev.teamId}`);
-      const now = getServerNow();
-
+      const curScore = teamsData[ev.teamId]?.score || 0;
       if (ev.type === "LOCATE_PIN") {
         const isOk = ev.selectedZoneId === roomState.targetZoneId;
         tRef.update({
           selectedZoneId: ev.selectedZoneId,
           currentNodeId: isOk ? ev.selectedZoneId : (teamsData[ev.teamId]?.currentNodeId || "zone_a_filter"),
-          score: (teamsData[ev.teamId]?.score || 0) + (isOk ? 10 : 0),
-          mood: isOk ? "happy" : "encourage"
+          score: curScore + (isOk ? 10 : 0),
+          mood: isOk ? "happy" : "encourage",
+          doneInRound: true
         });
       } else if (ev.type === "MATH_OK") {
-        tRef.update({ score: (teamsData[ev.teamId]?.score || 0) + 10, mood: "happy" });
-      } else if (ev.type === "REQUEST_SWAP") {
-        const c = cardsData[ev.teamId] || {};
-        if (!c.swapUsedInRound && now >= (c.swapCooldownUntil || 0)) {
-          cRef.update({ swapUsedInRound: true, swapCooldownUntil: now + CONFIG.TIMING.SWAP_COOLDOWN_MS });
-          tRef.update({ mood: "swap" });
-        }
+        tRef.update({ score: curScore + 10, mood: "happy" });
+      } else if (ev.type === "MATH_ERR") {
+        tRef.update({ mood: "encourage" });
       } else if (ev.type === "BAT_DONE") {
-        tRef.update({ score: (teamsData[ev.teamId]?.score || 0) + 20, currentNodeId: "zone_bat", mood: "happy" });
+        tRef.update({ score: curScore + 20, currentNodeId: "zone_bat", mood: "happy", doneInRound: true });
       } else if (ev.type === "GUARD_OK") {
-        tRef.update({ score: (teamsData[ev.teamId]?.score || 0) + 20, mood: "happy" });
+        tRef.update({ score: curScore + 20, mood: "happy", doneInRound: true });
       } else if (ev.type === "GATHER_JOIN") {
-        tRef.update({ currentNodeId: "zone_plaza", score: (teamsData[ev.teamId]?.score || 0) + 10, mood: "happy" });
+        tRef.update({ currentNodeId: "zone_plaza", score: curScore + 10, mood: "happy", doneInRound: true });
       }
     }
 
@@ -907,101 +951,47 @@
         const code = document.getElementById("joinRoomInput").value.trim();
         const seat = document.getElementById("joinSeatInput").value.trim();
         const name = document.getElementById("joinNameInput").value.trim();
-        const msgEl = document.getElementById("joinMsg");
-        msgEl.textContent = "";
-
+        const msgEl = document.getElementById("joinMsg"); msgEl.textContent = "";
         if (!/^\d{6}$/.test(code)) return (msgEl.textContent = "請輸入正確的 6 碼數字房號！");
-        if (!seat) return (msgEl.textContent = "請填寫你的座號（跨班可填如 4甲-05）！");
+        if (!seat) return (msgEl.textContent = "請填寫你的座號！");
         if (!name) return (msgEl.textContent = "請填寫你的姓名或暱稱！");
-        if (!fbAuth) return (msgEl.textContent = "Firebase 尚未設定完成。");
-
         try {
           if (!fbAuth.currentUser) await fbAuth.signInAnonymously();
           currentUid = fbAuth.currentUser.uid;
           const seatKey = makeSeatKey(seat);
           const roomRef = fbDb.ref(`waterworks_rooms/${code}`);
-          const [stateSnap, playersSnap] = await Promise.all([
-            roomRef.child("state").once("value"),
-            roomRef.child("players").once("value")
-          ]);
-          const rState = stateSnap.val() || {};
-          const allPlayers = playersSnap.val() || {};
+          const [stateSnap, playersSnap] = await Promise.all([roomRef.child("state").once("value"), roomRef.child("players").once("value")]);
+          const rState = stateSnap.val() || {}; const allPlayers = playersSnap.val() || {};
           const existing = allPlayers[seatKey];
-
-          if (existing && existing.name && existing.name !== name) {
-            return (msgEl.textContent = `這個座號目前已有其他人（${existing.name}）使用囉！若是跨班級／混齡，請加上班級代號（例如 4甲-05）。`);
-          }
-
-          // 中途加入規則：若非 LOBBY 且尚未有組別，自動補進「目前人數最少的組別」，且嚴格維持原小隊長不變
+          if (existing && existing.name && existing.name !== name) return (msgEl.textContent = `這個座號已有其他人（${existing.name}）使用囉！`);
           let assignedTeam = existing?.teamId || "";
-          const keepCaptain = Boolean(existing?.isCaptain);
-          if (!assignedTeam && rState.phase && rState.phase !== "LOBBY") {
-            assignedTeam = findSmallestTeamId(allPlayers);
-          }
+          if (!assignedTeam && rState.phase && rState.phase !== "LOBBY") assignedTeam = findSmallestTeamId(allPlayers);
+          await roomRef.child(`players/${seatKey}`).set({ seat, name, uid: currentUid, teamId: assignedTeam, isCaptain: Boolean(existing?.isCaptain), joinedAt: existing?.joinedAt || getServerNow() });
 
-          await roomRef.child(`players/${seatKey}`).set({
-            seat, name, uid: currentUid,
-            teamId: assignedTeam,
-            isCaptain: keepCaptain,
-            joinedAt: existing?.joinedAt || getServerNow()
-          });
-
-          currentRoom = code;
-          mySeat = seat;
-          mySeatKey = seatKey;
-          myName = name;
-
+          currentRoom = code; mySeat = seat; mySeatKey = seatKey; myName = name;
           document.getElementById("roomPill").textContent = `房號：${currentRoom}`;
           document.getElementById("sMyIdentity").textContent = `${mySeat} ${myName}`;
           document.getElementById("studentJoinGate").classList.add("hidden");
           document.getElementById("studentRoot").classList.remove("hidden");
-
           roomRef.child("state").on("value", s => { roomState = s.val() || {}; renderStudent(); });
           roomRef.child("teams").on("value", s => { teamsData = s.val() || {}; renderRpgCharacters("studentParkMap"); updateStudentScore(); });
           roomRef.child("players").on("value", s => {
             playersData = s.val() || {};
             const me = playersData[mySeatKey];
-            if (!me) {
-              alert("你的座號已被老師移除，請重新加入。");
-              location.reload();
-              return;
-            }
-            if (me.uid && me.uid !== currentUid) {
-              alert("你的座號與姓名已在新裝置登入，此裝置將退回加入畫面。");
-              location.reload();
-              return;
-            }
+            if (!me) { alert("你的座號已被老師移除，請重新加入。"); location.reload(); return; }
+            if (me.uid && me.uid !== currentUid) { alert("你的座號已在新裝置登入。"); location.reload(); return; }
             renderStudent();
-            subscribeMyTeamCards();
           });
-
-          startCooldownRefresh();
           playSFX("ok");
-        } catch (e) {
-          msgEl.textContent = "進房失敗：" + (e.message || e.code);
-        }
+        } catch (e) { msgEl.textContent = "進房失敗：" + (e.message || e.code); }
       };
-    }
-
-    let subscribedCardTeam = "";
-    function subscribeMyTeamCards() {
-      const tid = getMyTeamId();
-      if (!tid || tid === subscribedCardTeam || !fbDb) return;
-      if (subscribedCardTeam) fbDb.ref(`waterworks_rooms/${currentRoom}/cards/${subscribedCardTeam}`).off();
-      subscribedCardTeam = tid;
-      fbDb.ref(`waterworks_rooms/${currentRoom}/cards/${tid}`).on("value", s => {
-        cardsData[tid] = s.val() || {};
-        renderStudentHand();
-      });
     }
 
     window.studentPickTeam = async (tid) => {
       if (roomState.phase !== "LOBBY") return;
       const maxPer = Number(roomState.maxPerTeam ?? CONFIG.DEFAULT_MAX_PER_TEAM);
       const count = Object.values(playersData).filter(p => p?.teamId === tid).length;
-      if (maxPer > 0 && count >= maxPer && getMyTeamId() !== tid) {
-        return alert(`${CONFIG.TEAM_LABELS[tid]} 已經滿員囉（上限 ${maxPer} 人）！`);
-      }
+      if (maxPer > 0 && count >= maxPer && getMyTeamId() !== tid) return alert(`${CONFIG.TEAM_LABELS[tid]} 已滿員（上限 ${maxPer} 人）！`);
       playSFX("click");
       await fbDb.ref(`waterworks_rooms/${currentRoom}/players/${mySeatKey}/teamId`).set(tid);
     };
@@ -1009,185 +999,126 @@
     function pushStudentEvent(payload) {
       const tid = getMyTeamId();
       if (!fbDb || !currentRoom || !tid) return;
-      fbDb.ref(`waterworks_rooms/${currentRoom}/events`).push({
-        ...payload, teamId: tid, seat: mySeat, ts: getServerNow()
-      }).catch(() => {});
+      fbDb.ref(`waterworks_rooms/${currentRoom}/events`).push({ ...payload, teamId: tid, seat: mySeat, ts: getServerNow() }).catch(() => {});
     }
 
-    function startCooldownRefresh() {
-      if (cooldownTimer) clearInterval(cooldownTimer);
-      cooldownTimer = setInterval(() => {
-        if (myRole === "teacher") {
-          const grid = document.getElementById("tGamePlayGrid");
-          if (grid && !grid.classList.contains("hidden")) renderTeacherTableRows();
-        } else if (myRole === "student") {
-          renderStudentHand();
-        }
-      }, 500);
-    }
-
-    // =========================================================================
-    // 5. RENDER 區塊
-    // =========================================================================
     function buildRosterHtml(isTeacher) {
       return CONFIG.TEAM_IDS.map(tid => {
         const members = Object.entries(playersData).filter(([, p]) => p?.teamId === tid);
         const chips = members.length
           ? members.map(([sk, p]) => {
               const capBadge = p.isCaptain ? `<span class="badge badge-cap">👑 小隊長</span>` : "";
-              const moveSelect = isTeacher
-                ? `<select class="select-sm" onchange="teacherMovePlayerTeam('${sk}', this.value)" title="手動換組">
-                    ${CONFIG.TEAM_IDS.map(opt => `<option value="${opt}" ${opt === tid ? "selected" : ""}>${CONFIG.TEAM_LABELS[opt]}</option>`).join("")}
-                   </select>`
-                : "";
               const ctrl = isTeacher
                 ? `<span style="display:flex;gap:4px;align-items:center;">
-                    ${moveSelect}
+                    <select class="select-sm" onchange="teacherMovePlayerTeam('${sk}', this.value)">${CONFIG.TEAM_IDS.map(opt => `<option value="${opt}" ${opt === tid ? "selected" : ""}>${CONFIG.TEAM_LABELS[opt]}</option>`).join("")}</select>
                     ${!p.isCaptain ? `<button class="btn btn-outline btn-sm" onclick="teacherSetCaptain('${sk}','${tid}')">設隊長</button>` : ""}
                     <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="teacherKickPlayer('${sk}')">×</button>
-                   </span>`
-                : "";
+                   </span>` : "";
               return `<div class="player-chip ${p.isCaptain ? "captain" : ""}"><span>${p.seat} ${p.name} ${capBadge}</span>${ctrl}</div>`;
-            }).join("")
-          : `<div style="color:var(--muted);font-size:0.86rem;">尚無組員</div>`;
-        return `<div class="roster-card" style="border-top:5px solid ${CONFIG.TEAM_COLORS[tid]};">
-          <h4><span>${CONFIG.TEAM_LABELS[tid]}</span><span class="badge badge-ok">${members.length} 人</span></h4>
-          ${chips}
-        </div>`;
-      }).join("");
-    }
-
-    function renderMoodBadge(mood, cd) {
-      if (cd > 0 || mood === "swap") return `<span class="badge badge-swap">🔄 請求交換中</span>`;
-      if (mood === "happy") return `<span class="badge badge-ok">😄 狀態火熱</span>`;
-      if (mood === "encourage") return `<span class="badge badge-err">😰 需鼓勵</span>`;
-      return `<span class="badge badge-wait">😐 討論中</span>`;
-    }
-
-    function renderTeacherTableRows() {
-      const tbody = document.getElementById("tTeamTableBody");
-      tbody.innerHTML = CONFIG.TEAM_IDS.map(t => {
-        const tm = teamsData[t] || {};
-        const members = Object.values(playersData).filter(p => p?.teamId === t);
-        const memText = members.map(p => `${p.isCaptain ? "👑" : ""}${p.seat} ${p.name}`).join("、") || "--";
-        const cd = Math.max(0, Math.ceil(((cardsData[t]?.swapCooldownUntil || 0) - getServerNow()) / 1000));
-        const nodeLabel = CONFIG.ZONES[tm.currentNodeId]?.label || "出發點";
-        const moveText = tm.selectedZoneId
-          ? `✅ 已定位 ${CONFIG.ZONES[tm.selectedZoneId]?.label || ""}`
-          : `🚶 目前在 ${nodeLabel}`;
-        return `<tr>
-          <td><strong style="color:${CONFIG.TEAM_COLORS[t]};">${CONFIG.TEAM_LABELS[t]}</strong></td>
-          <td style="text-align:left;font-size:0.8rem;">${memText}</td>
-          <td style="font-size:0.8rem;">${moveText}</td>
-          <td>${renderMoodBadge(tm.mood, cd)}</td>
-          <td><strong>${tm.score || 0}</strong></td>
-          <td>${cd > 0 ? cd + " 秒" : "可用"}</td>
-        </tr>`;
+            }).join("") : `<div style="color:var(--muted);font-size:0.86rem;">尚無組員</div>`;
+        return `<div class="roster-card" style="border-top:5px solid ${CONFIG.TEAM_COLORS[tid]};"><h4><span>${CONFIG.TEAM_LABELS[tid]}</span><span class="badge badge-ok">${members.length} 人</span></h4>${chips}</div>`;
       }).join("");
     }
 
     function renderTeacher() {
       const phase = roomState.phase || "LOBBY";
-      const totalPlayers = Object.keys(playersData).length;
       document.getElementById("tPhaseLabel").textContent = phase;
       document.getElementById("tRoundLabel").textContent = `${roomState.roundId || 0} / ${CONFIG.MISSIONS.length}`;
-      document.getElementById("tPlayerCount").textContent = totalPlayers;
-      document.getElementById("modePill").textContent = phase === "LOBBY" ? "等候分組" : (phase === "TEAM_CONFIRM" ? "聚集討論" : `第 ${roomState.roundId || 0} 關`);
+      document.getElementById("tPlayerCount").textContent = Object.keys(playersData).length;
+      document.getElementById("tPuzzleCount").textContent = `${roomState.puzzleCount || 0} / 9`;
+      document.getElementById("modePill").textContent = phase === "LOBBY" ? "等候分組" : (phase === "TEAM_CONFIRM" ? "聚集討論" : (phase === "PLAZA_GATHER" ? "大集合結算" : `第 ${roomState.roundId || 0} 關`));
 
       const mainBtn = document.getElementById("tMainActionBtn");
+      const revBtn = document.getElementById("tRevealBtn");
+      revBtn.classList.toggle("hidden", phase !== "CLUE_MAP" || Boolean(roomState.revealed));
       if (phase === "LOBBY") mainBtn.textContent = "確定分組，預覽名單";
-      else if (phase === "TEAM_CONFIRM") mainBtn.textContent = "正式開始第 1 關";
-      else mainBtn.textContent = (roomState.roundId || 0) < CONFIG.MISSIONS.length ? `進入第 ${(roomState.roundId || 0) + 1} 關` : "前往水源保護區糾察隊";
+      else if (phase === "TEAM_CONFIRM") mainBtn.textContent = "開始第 1 關";
+      else if (phase === "CLUE_MAP") mainBtn.textContent = (roomState.roundId || 0) < CONFIG.MISSIONS.length ? `進入第 ${(roomState.roundId || 0) + 1} 關` : "前往蝙蝠隱藏關";
+      else if (phase === "BONUS_BAT") mainBtn.textContent = "前往水源糾察隊";
+      else if (phase === "WATER_GUARD") mainBtn.textContent = "前往水道廣場大集合";
+      else mainBtn.textContent = "已進入結算";
 
-      const isLobby = phase === "LOBBY";
-      const isConfirm = phase === "TEAM_CONFIRM";
+      const isLobby = phase === "LOBBY", isConfirm = phase === "TEAM_CONFIRM", isFinal = phase === "PLAZA_GATHER";
       document.getElementById("tLobbyControls").classList.toggle("hidden", !isLobby);
       document.getElementById("tRosterSection").classList.toggle("hidden", !(isLobby || isConfirm));
       document.getElementById("tGamePlayGrid").classList.toggle("hidden", isLobby || isConfirm);
+      document.getElementById("tFinalAwardCard").classList.toggle("hidden", !isFinal);
 
       if (isLobby || isConfirm) {
         const unassigned = Object.entries(playersData).filter(([, p]) => !p?.teamId);
-        const uBox = document.getElementById("tUnassignedBox");
-        uBox.classList.toggle("hidden", unassigned.length === 0);
+        document.getElementById("tUnassignedBox").classList.toggle("hidden", unassigned.length === 0);
         document.getElementById("tUnassignedList").textContent = unassigned.map(([, p]) => `${p.seat} ${p.name}`).join("、");
         document.getElementById("tRosterGrid").innerHTML = buildRosterHtml(true);
       } else {
-        renderTeacherTableRows();
+        const doneCount = CONFIG.TEAM_IDS.filter(t => teamsData[t]?.doneInRound).length;
+        document.getElementById("tDoneCountBadge").textContent = `已完成 ${doneCount} / 4 組`;
+        document.getElementById("tTeamTableBody").innerHTML = CONFIG.TEAM_IDS.map(t => {
+          const tm = teamsData[t] || {};
+          const members = Object.values(playersData).filter(p => p?.teamId === t);
+          const memText = members.map(p => `${p.isCaptain ? "👑" : ""}${p.seat} ${p.name}`).join("、") || "--";
+          const moodBadge = tm.mood === "happy" ? `<span class="badge badge-ok">😄 狀態火熱</span>`
+            : (tm.mood === "encourage" ? `<span class="badge badge-err">😰 答錯需鼓勵</span>` : `<span class="badge badge-wait">😐 討論中</span>`);
+          const moveStatus = tm.doneInRound
+            ? (roomState.revealed ? `✅ 已鎖定 ${CONFIG.ZONES[tm.selectedZoneId || tm.currentNodeId]?.label || ""}` : `🔒 已完成送出`)
+            : `⏳ 作答中…`;
+          return `<tr><td><strong style="color:${CONFIG.TEAM_COLORS[t]};">${CONFIG.TEAM_LABELS[t]}</strong></td><td style="text-align:left;font-size:0.8rem;">${memText}</td><td style="font-size:0.8rem;">${moveStatus}</td><td>${moodBadge}</td><td><strong>${tm.score || 0}</strong></td></tr>`;
+        }).join("");
+        renderPuzzleGrid("tPuzzleGrid", Number(roomState.puzzleCount || 0));
         renderRpgCharacters("teacherParkMap");
+        if (isFinal) renderAwards("tAwardGrid");
       }
 
       const m = CONFIG.MISSIONS.find(x => x.roundId === roomState.roundId);
-      document.getElementById("tMissionPreview").innerHTML = phase === "LOBBY"
-        ? `<strong>等候室操作提示：</strong>等學生掃碼進房後，可讓學生自選分組，或按「🎲 一鍵隨機平均分組」。確認好後按「確定分組，預覽名單」，讓學生先搬椅子聚集！`
-        : (phase === "TEAM_CONFIRM"
-          ? `<strong>📋 分組已確認！</strong>請學生照白板名單聚集坐好，準備好後按「正式開始第 1 關」。`
-          : (m
-            ? `<strong>目前題目：</strong>${m.title}<br/><span style="color:var(--muted);">${m.clue}</span>`
-            : `<strong>目前階段：</strong>${phase}（教師可觀察左側地圖小人與右側狀態後手動推進）`));
+      document.getElementById("tMissionPreview").innerHTML = m && phase === "CLUE_MAP"
+        ? `<strong>目前題目：</strong>${m.title}<br/><span style="color:var(--muted);">${m.clue}</span>`
+        : `<strong>目前階段：</strong>${phase}`;
     }
 
     function renderStudent() {
       const phase = roomState.phase || "LOBBY";
-      const lobby = document.getElementById("sLobbyNotice");
-      const confirmBox = document.getElementById("sTeamConfirmBox");
-      const play = document.getElementById("sPlayArea");
-      const tid = getMyTeamId();
-      const cap = isMyCaptain();
-
-      document.getElementById("rolePill").textContent = tid
-        ? `${CONFIG.TEAM_LABELS[tid]}${cap ? " 👑小隊長" : " 組員"}`
-        : `學生：${mySeat} ${myName}`;
+      const tid = getMyTeamId(), cap = isMyCaptain();
+      document.getElementById("rolePill").textContent = tid ? `${CONFIG.TEAM_LABELS[tid]}${cap ? " 👑小隊長" : " 組員"}` : `學生：${mySeat} ${myName}`;
       document.getElementById("sMyTeamBadge").textContent = tid ? `已選 ${CONFIG.TEAM_LABELS[tid]}` : "尚未選組";
-      document.getElementById("modePill").textContent = phase === "LOBBY" ? "等候分組" : (phase === "TEAM_CONFIRM" ? "聚集討論" : `第 ${roomState.roundId || 0} 關`);
+      document.getElementById("modePill").textContent = phase === "LOBBY" ? "等候分組" : (phase === "TEAM_CONFIRM" ? "聚集討論" : (phase === "PLAZA_GATHER" ? "大集合結算" : `第 ${roomState.roundId || 0} 關`));
+
+      document.getElementById("sLobbyNotice").classList.toggle("hidden", phase !== "LOBBY");
+      document.getElementById("sTeamConfirmBox").classList.toggle("hidden", phase !== "TEAM_CONFIRM");
+      document.getElementById("sPlayArea").classList.toggle("hidden", phase === "LOBBY" || phase === "TEAM_CONFIRM");
+      document.getElementById("sFinalAwardCard").classList.toggle("hidden", phase !== "PLAZA_GATHER");
 
       if (phase === "LOBBY") {
-        lobby.classList.remove("hidden");
-        confirmBox.classList.add("hidden");
-        play.classList.add("hidden");
-
         const maxPer = Number(roomState.maxPerTeam ?? CONFIG.DEFAULT_MAX_PER_TEAM);
         document.getElementById("sTeamPickGrid").innerHTML = CONFIG.TEAM_IDS.map(t => {
           const count = Object.values(playersData).filter(p => p?.teamId === t).length;
           const full = maxPer > 0 && count >= maxPer && tid !== t;
-          const capLabel = maxPer > 0 ? `${count} / ${maxPer} 人` : `${count} 人`;
-          return `<button class="team-btn ${tid === t ? "active" : ""}" ${full ? "disabled" : ""} onclick="studentPickTeam('${t}')">
-            <div>${CONFIG.TEAM_LABELS[t]}</div>
-            <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">${full ? "已額滿" : capLabel}</div>
-          </button>`;
+          return `<button class="team-btn ${tid === t ? "active" : ""}" ${full ? "disabled" : ""} onclick="studentPickTeam('${t}')"><div>${CONFIG.TEAM_LABELS[t]}</div><div style="font-size:0.8rem;color:var(--muted);">${full ? "已額滿" : (maxPer > 0 ? `${count}/${maxPer}人` : `${count}人`)}</div></button>`;
         }).join("");
         document.getElementById("sLobbyRosterGrid").innerHTML = buildRosterHtml(false);
         return;
       }
-
       if (phase === "TEAM_CONFIRM") {
-        lobby.classList.add("hidden");
-        confirmBox.classList.remove("hidden");
-        play.classList.add("hidden");
         const myTeamCap = Object.values(playersData).find(p => p?.teamId === tid && p?.isCaptain);
         document.getElementById("sConfirmMyGroup").innerHTML = tid
-          ? `你是 <span style="color:${CONFIG.TEAM_COLORS[tid]};">${CONFIG.TEAM_LABELS[tid]}</span>！${cap ? "<br/><span class='badge badge-cap' style='font-size:1rem;padding:4px 12px;margin-top:6px;'>👑 你是本組小隊長（負責操作地圖與提交答案）</span>" : `<br/>本組小隊長是：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待老師指定"}</strong>`}`
+          ? `你是 <span style="color:${CONFIG.TEAM_COLORS[tid]};">${CONFIG.TEAM_LABELS[tid]}</span>！${cap ? "<br/><span class='badge badge-cap' style='font-size:1rem;padding:4px 12px;margin-top:6px;'>👑 你是本組小隊長</span>" : `<br/>本組小隊長是：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong>`}`
           : "等待老師分配組別…";
         document.getElementById("sConfirmRosterGrid").innerHTML = buildRosterHtml(false);
         return;
       }
 
-      lobby.classList.add("hidden");
-      confirmBox.classList.add("hidden");
-      play.classList.remove("hidden");
-
       const myTeamCap = Object.values(playersData).find(p => p?.teamId === tid && p?.isCaptain);
-      const roleBanner = document.getElementById("sRoleBanner");
-      roleBanner.innerHTML = cap
+      document.getElementById("sRoleBanner").innerHTML = cap
         ? `<div class="captain-banner">👑 你是本組小隊長：請與組員討論後，由你點擊地圖與送出答案。</div>`
-        : `<div class="member-banner">👀 你是組員（唯讀討論模式）｜本組小隊長：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong></div>`;
+        : `<div class="member-banner">👀 組員討論模式｜本組小隊長：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong></div>`;
+
+      document.getElementById("sPuzzleCount").textContent = roomState.puzzleCount || 0;
+      renderPuzzleGrid("sPuzzleGrid", Number(roomState.puzzleCount || 0));
 
       const phaseTag = document.getElementById("sPhaseTag");
       const title = document.getElementById("sMissionTitle");
       const visual = document.getElementById("sVisualBox");
       const clue = document.getElementById("sClueBody");
       const inter = document.getElementById("sInteractiveBox");
-      const fb = document.getElementById("sFeedback");
-      fb.className = "feedback";
+      const hintEl = document.getElementById("sHintText");
       inter.innerHTML = "";
 
       if (phase === "CLUE_MAP") {
@@ -1196,144 +1127,138 @@
         title.textContent = m.title;
         renderVisual(visual, m.imgKey, m.fallbackNote);
         clue.innerHTML = m.clue;
+        hintEl.textContent = m.hint;
+        document.getElementById("sReadHintBtn").onclick = () => readTextAloud(m.hint);
         if (m.mathOptions && m.mathOptions.length) {
-          inter.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">🧮 四年級數學換算挑戰${cap ? "" : "（由小隊長點選）"}：</div>` +
-            m.mathOptions.map((o, i) => `<button class="opt-btn" ${cap ? "" : "disabled"} onclick="checkMath(${m.roundId},${i})">${o.text}</button>`).join("");
+          const shuffled = seededShuffle(m.mathOptions, `${currentRoom}_${tid}_${m.roundId}`);
+          inter.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">🧮 四年級數學換算挑戰（各組選項順序不同，防互抄！）：</div>` +
+            shuffled.map((o, i) => `<button class="opt-btn" ${cap ? "" : "disabled"} onclick="checkMath(${o.ok}, this)">${o.text}</button>`).join("");
         }
       } else if (phase === "BONUS_BAT") {
-        phaseTag.textContent = "隱藏加分關｜淨水池區蝙蝠生態";
-        title.textContent = "淨水池區 3 熱點掃描任務";
-        clue.innerHTML = "請小隊長點擊下方 3 個掃描點，閱讀生態保育卡（已掃描：" + scannedHotspots.size + " / 3）";
-        visual.innerHTML = `<svg viewBox="0 0 360 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="360" height="150" rx="10" fill="#dbeafe"/>
-          <rect x="70" y="55" width="220" height="70" rx="6" fill="#64748b"/>
-          <rect x="110" y="32" width="14" height="24" fill="#334155"/>
-          <rect x="173" y="32" width="14" height="24" fill="#334155"/>
-          <rect x="236" y="32" width="14" height="24" fill="#334155"/>
-          <rect x="160" y="88" width="40" height="37" fill="#1e3a8a"/>
-          <g class="hotspot-btn" onclick="scanBat('fort')"><g class="hotspot-inner"><circle cx="95" cy="95" r="14" fill="#d97706"/><text x="95" y="99" font-size="11" fill="#fff" text-anchor="middle" font-weight="800">1</text></g></g>
-          <g class="hotspot-btn" onclick="scanBat('pipe')"><g class="hotspot-inner"><circle cx="180" cy="44" r="14" fill="#d97706"/><text x="180" y="48" font-size="11" fill="#fff" text-anchor="middle" font-weight="800">2</text></g></g>
-          <g class="hotspot-btn" onclick="scanBat('door')"><g class="hotspot-inner"><circle cx="180" cy="106" r="14" fill="#d97706"/><text x="180" y="110" font-size="11" fill="#fff" text-anchor="middle" font-weight="800">3</text></g></g>
-        </svg>`;
+        phaseTag.textContent = "隱藏加分關｜蝙蝠生態保育";
+        title.textContent = "淨水池區 3 熱點探索＋生態小挑戰";
+        renderVisual(visual, "batConservation", "點擊下方 1、2、3 閱讀保育小卡！");
+        clue.innerHTML = `已閱讀保育卡：<strong>${scannedHotspots.size} / 3</strong>`;
+        hintEl.textContent = "把 3 張保育卡都點開讀完，就會解鎖加分小測驗喔！";
+        inter.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn ${scannedHotspots.has("fort") ? "btn-locked" : "btn-accent"} btn-sm" onclick="openBatCard('fort')">1. 碉堡外觀</button>
+          <button class="btn ${scannedHotspots.has("pipe") ? "btn-locked" : "btn-accent"} btn-sm" onclick="openBatCard('pipe')">2. 鑄鐵通氣管</button>
+          <button class="btn ${scannedHotspots.has("door") ? "btn-locked" : "btn-accent"} btn-sm" onclick="openBatCard('door')">3. 為何不開放</button>
+        </div>` + (scannedHotspots.size >= 3
+          ? `<div style="font-weight:800;margin-bottom:6px;">${CONFIG.BAT_QUIZ.q}</div>` +
+            seededShuffle(CONFIG.BAT_QUIZ.options, `${currentRoom}_${tid}_bat`).map(o =>
+              `<button class="opt-btn ${localBatQuizDone && o.ok ? "locked-ok" : ""}" ${!cap || localBatQuizDone ? "disabled" : ""} onclick="checkBatQuiz(${o.ok}, this)">${o.text}</button>`).join("")
+          : "");
       } else if (phase === "WATER_GUARD") {
         phaseTag.textContent = "特別關｜保護水源地大作戰";
         title.textContent = "水源保護區糾察隊：踢除 3 個違規行為！";
-        visual.innerHTML = `<svg viewBox="0 0 360 90" width="100%" height="90" xmlns="http://www.w3.org/2000/svg">
-          <rect width="360" height="90" rx="10" fill="#fef2f2"/>
-          <path d="M10 20 L180 50 L350 75" stroke="#0284c7" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <text x="180" y="24" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">水由高往低流：上游污染 → 中下游一起受害</text>
-        </svg>`;
-        clue.innerHTML = "請勾選出<strong>全部 3 個會污染水源的禁止行為</strong>（不要誤選合法水利建設）！";
-        inter.innerHTML = CONFIG.WATER_GUARD_ITEMS.map(item =>
-          `<button class="opt-btn ${pickedGuards.has(item.id) ? "picked" : ""}" ${cap ? "" : "disabled"} onclick="toggleGuard('${item.id}')">${item.text}</button>`
-        ).join("") + `<button class="btn btn-primary" ${cap ? "" : "disabled"} style="width:100%;" onclick="submitGuards()">確認提交糾察結果</button>`;
+        renderVisual(visual, "waterFlow", "水由高往低流：上游污染 → 中下游一起受害");
+        clue.innerHTML = "請勾選出<strong>全部 3 個會污染水源的禁止行為</strong>（保留合法水利建設）！";
+        hintEl.textContent = "注意看哪一個是「政府保護水質」的好事，不要誤選喔！";
+        const shuffled = seededShuffle(CONFIG.WATER_GUARD_ITEMS, `${currentRoom}_${tid}_guard`);
+        inter.innerHTML = shuffled.map(item =>
+          `<button class="opt-btn ${pickedGuards.has(item.id) ? "picked" : ""}" ${!cap || localGuardDone ? "disabled" : ""} onclick="toggleGuard('${item.id}')">${item.text}</button>`
+        ).join("") + `<button class="btn ${localGuardDone ? "btn-locked" : "btn-primary"}" ${!cap || localGuardDone ? "disabled" : ""} style="width:100%;" onclick="submitGuards()">${localGuardDone ? "✅ 已完成送出鎖定！" : "確認提交糾察結果"}</button>`;
       } else if (phase === "PLAZA_GATHER") {
-        phaseTag.textContent = "RPG 最終大集合";
-        title.textContent = "前往花園區－水道廣場大集合！";
-        renderVisual(visual, "overviewCutaway", "請點擊左側地圖上的「水道廣場（廣）」");
-        clue.innerHTML = "4 組小人都已經出發！請小隊長立刻點擊左側地圖中央綠色的<strong>「水道廣場」</strong>，完成今天的巡檢任務！";
+        phaseTag.textContent = "🎉 RPG 最終大集合";
+        title.textContent = "水道廣場大集合：任務圓滿完成！";
+        renderVisual(visual, "overviewCutaway", "四組小人正在水道廣場歡呼跳躍！");
+        clue.innerHTML = "看看地圖上跳躍的小人，以及下方頒發的榮譽稱號吧！";
+        hintEl.textContent = "今天大家都是最棒的水道守護小隊！";
+        renderAwards("sAwardGrid");
+        fireConfetti();
       }
-      renderStudentHand();
       renderRpgCharacters("studentParkMap");
     }
 
-    window.checkMath = (rId, idx) => {
+    function readTextAloud(text) {
+      playSFX("click");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text); u.lang = "zh-TW";
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    window.checkMath = (isOk, btnEl) => {
       if (!isMyCaptain()) return;
-      const m = CONFIG.MISSIONS.find(x => x.roundId === rId);
-      const opt = m?.mathOptions?.[idx];
-      if (!opt) return;
-      if (opt.ok) {
-        playSFX("ok");
-        showSFeedback("ok", "計算正確（+10 分）！別忘了在左圖點出正確設施位置。");
+      if (isOk) {
+        playSFX("ok"); btnEl.classList.add("locked-ok");
+        document.querySelectorAll("#sInteractiveBox .opt-btn").forEach(b => b.disabled = true);
+        showCenterToast("ok", "🧮 計算正確！+10 分<br/>別忘了在左圖點出位置喔！");
         pushStudentEvent({ type: "MATH_OK" });
       } else {
         playSFX("err");
-        showSFeedback("err", "單位換算再檢查一下喔！記得 1 公尺＝100 公分、1000 公斤＝1 公噸。");
+        showCenterToast("err", "❌ 單位換算再檢查一下！<br/>1 公尺＝100 公分、1000 公斤＝1 公噸");
+        pushStudentEvent({ type: "MATH_ERR" });
       }
     };
 
-    window.scanBat = key => {
-      if (!isMyCaptain()) {
-        playSFX("err");
-        return showSFeedback("err", "請由本組 👑 小隊長負責點擊熱點喔！");
-      }
-      playSFX("scan");
-      scannedHotspots.add(key);
-      const notes = {
-        fort: "① 外觀：天然石塊與仿石塊砌成，形制固若碉堡。",
-        pipe: "② 通氣管：屋頂排列整齊的鑄鐵通氣管，調節內部空氣。",
-        door: "③ 蝙蝠棲息：為維護蝙蝠生態，內部不開放民眾進入，戶外建築皆可參觀！"
-      };
-      showSFeedback("ok", `${notes[key]}（進度 ${scannedHotspots.size} / 3）`);
-      if (scannedHotspots.size >= 3) {
-        playSFX("victory");
+    window.openBatCard = (key) => {
+      playSFX("scan"); scannedHotspots.add(key);
+      const c = CONFIG.BAT_CARDS[key];
+      document.getElementById("batModalTitle").textContent = c.title;
+      document.getElementById("batModalBody").innerHTML = c.body;
+      document.getElementById("batInfoModal").classList.remove("hidden");
+      renderStudent();
+    };
+    window.closeBatModal = () => { document.getElementById("batInfoModal").classList.add("hidden"); };
+    window.checkBatQuiz = (isOk, btnEl) => {
+      if (!isMyCaptain() || localBatQuizDone) return;
+      if (isOk) {
+        localBatQuizDone = true; playSFX("victory");
+        showCenterToast("ok", "🦇 守護成功！+20 分<br/>已解鎖蝙蝠守護拼圖！");
         pushStudentEvent({ type: "BAT_DONE" });
+        renderStudent();
+      } else {
+        playSFX("err"); showCenterToast("err", "❌ 這樣會嚇到蝙蝠喔！再選一次");
+        pushStudentEvent({ type: "MATH_ERR" });
       }
     };
 
-    window.toggleGuard = id => {
-      if (!isMyCaptain()) return;
+    window.toggleGuard = (id) => {
+      if (!isMyCaptain() || localGuardDone) return;
       playSFX("click");
       if (pickedGuards.has(id)) pickedGuards.delete(id); else pickedGuards.add(id);
       renderStudent();
     };
     window.submitGuards = () => {
-      if (!isMyCaptain()) return;
+      if (!isMyCaptain() || localGuardDone) return;
       const ok = pickedGuards.has("g1") && pickedGuards.has("g2") && pickedGuards.has("g3") && !pickedGuards.has("g4");
       if (ok) {
-        playSFX("victory");
-        showSFeedback("ok", "糾察成功（+20 分）！保護上游水源，中下游水庫與淨水廠才能保持乾淨！");
+        localGuardDone = true; playSFX("victory");
+        showCenterToast("ok", "💧 糾察成功！+20 分<br/>已送出鎖定！");
         pushStudentEvent({ type: "GUARD_OK" });
+        renderStudent();
       } else {
-        playSFX("err");
-        showSFeedback("err", "再檢查一下！只勾選「會污染水源」的 3 項，保留合法水利建設。");
+        playSFX("err"); showCenterToast("err", "❌ 只勾選「會污染水源」的 3 項喔！");
+        pushStudentEvent({ type: "MATH_ERR" });
       }
     };
 
-    function renderStudentHand() {
-      const tid = getMyTeamId();
-      const box = document.getElementById("sClueCards");
-      const hand = (tid && cardsData[tid]?.hand) || CONFIG.HAND_TEMPLATE;
-      box.innerHTML = hand.map(c =>
-        `<div class="clue-item"><div><span class="clue-tag">${c.label}</span><div style="font-size:0.86rem;margin-top:4px;">${c.prompt}</div></div>
-        <button class="btn btn-outline" style="padding:4px 9px;font-size:0.8rem;" onclick="playSFX('click')">唸給組員聽</button></div>`
-      ).join("");
-      const cd = Math.max(0, Math.ceil(((tid && cardsData[tid]?.swapCooldownUntil || 0) - getServerNow()) / 1000));
-      const swapBtn = document.getElementById("sSwapBtn");
-      swapBtn.disabled = !isMyCaptain() || cd > 0 || (tid && cardsData[tid]?.swapUsedInRound);
-      swapBtn.textContent = !isMyCaptain()
-        ? "由小隊長交換"
-        : (cd > 0 ? `冷卻中 (${cd}s)` : (tid && cardsData[tid]?.swapUsedInRound ? "本回合已交換" : "請求跨組交換"));
-      swapBtn.onclick = () => {
-        if (!isMyCaptain()) return;
-        const ok = confirm("確定要登記「請求跨組交換」嗎？\n\n※ 確認後將記錄本組本回合交換次數（15 秒冷卻），並通知老師協助口頭交換線索，卡片文字不會自動改變。");
-        if (!ok) return;
-        playSFX("click");
-        pushStudentEvent({ type: "REQUEST_SWAP" });
-        showSFeedback("ok", "已通知老師！請舉手或等待老師協助跨組口頭交換。");
-      };
-    }
-
-    // RPG 小人繪製（使用 transform transition 達到平滑移動效果）
+    // RPG 小人渲染（學生端作答中暗蓋其他組，公布結果後全班揭曉）
     function renderRpgCharacters(svgId) {
       const layer = document.getElementById(`${svgId}_rpgLayer`);
       if (!layer) return;
       const offsets = { T1: [-20, -20], T2: [20, -20], T3: [-20, 18], T4: [20, 18] };
+      const isTeacher = svgId === "teacherParkMap";
+      const isFinal = roomState.phase === "PLAZA_GATHER";
+      const myTid = getMyTeamId();
+
       CONFIG.TEAM_IDS.forEach(t => {
+        const shouldShow = isTeacher || isFinal || roomState.revealed || t === myTid;
         const node = CONFIG.ZONES[teamsData[t]?.currentNodeId] || CONFIG.ZONES.zone_a_filter;
         const [ox, oy] = offsets[t];
-        const tx = node.x + ox;
-        const ty = node.y + oy;
         let g = document.getElementById(`${svgId}_tok_${t}`);
         if (!g) {
           g = document.createElementNS("http://www.w3.org/2000/svg", "g");
           g.setAttribute("id", `${svgId}_tok_${t}`);
-          g.setAttribute("class", "rpg-token");
-          g.innerHTML = `<circle r="11" fill="${CONFIG.TEAM_COLORS[t]}" stroke="#fff" stroke-width="2.2"/>
-            <text y="4" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${t.replace("T","")}</text>`;
+          g.innerHTML = `<circle r="11" fill="${CONFIG.TEAM_COLORS[t]}" stroke="#fff" stroke-width="2.2"/><text y="4" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${t.replace("T","")}</text>`;
           layer.appendChild(g);
         }
-        g.style.transform = `translate(${tx}px, ${ty}px)`;
+        g.setAttribute("class", `rpg-token ${isFinal ? "rpg-bounce" : ""}`);
+        g.style.opacity = shouldShow ? "1" : "0";
+        g.style.transform = `translate(${node.x + ox}px, ${node.y + oy}px)`;
       });
     }
 
@@ -1341,38 +1266,21 @@
       const tid = getMyTeamId();
       document.getElementById("sTeamScore").textContent = `得分：${(tid && teamsData[tid]?.score) || 0}`;
     }
-    function showSFeedback(type, msg) {
-      const fb = document.getElementById("sFeedback");
-      fb.className = `feedback show ${type}`;
-      fb.innerHTML = msg;
-    }
 
-    // 綁定學生端地圖點擊事件
     document.querySelectorAll("#studentParkMap .pin-group").forEach(g => {
       g.addEventListener("click", () => {
         if (myRole !== "student") return;
-        if (!isMyCaptain()) {
-          playSFX("err");
-          showSFeedback("err", "你是組員討論模式，請提醒本組 👑 小隊長點擊地圖喔！");
-          return;
-        }
+        if (!isMyCaptain()) { playSFX("err"); showCenterToast("err", "請提醒本組 👑 小隊長點擊地圖喔！"); return; }
         const zId = g.dataset.id;
         playSFX("walk");
         if (roomState.phase === "PLAZA_GATHER" && zId === "zone_plaza") {
-          playSFX("victory");
-          showSFeedback("ok", "恭喜！你們的小人已抵達水道廣場，與全班順利會合！");
-          pushStudentEvent({ type: "GATHER_JOIN" });
-          return;
+          playSFX("victory"); showCenterToast("ok", "🎉 已抵達水道廣場！與全班會合！");
+          pushStudentEvent({ type: "GATHER_JOIN" }); return;
         }
         if (roomState.phase === "CLUE_MAP") {
           pushStudentEvent({ type: "LOCATE_PIN", selectedZoneId: zId });
-          if (zId === roomState.targetZoneId) {
-            playSFX("ok");
-            showSFeedback("ok", `定位正確！已抵達「${CONFIG.ZONES[zId].label}」（+10 分）`);
-          } else {
-            playSFX("err");
-            showSFeedback("err", `這裡是「${CONFIG.ZONES[zId].label}」，再對照一下線索卡與園區分區喔！`);
-          }
+          if (zId === roomState.targetZoneId) { playSFX("ok"); showCenterToast("ok", `🎯 定位正確！+10 分<br/>已抵達「${CONFIG.ZONES[zId].label}」`); }
+          else { playSFX("err"); showCenterToast("err", `❌ 這裡是「${CONFIG.ZONES[zId].label}」<br/>再對照提示卡看看！`); }
         }
       });
     });
