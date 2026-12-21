@@ -77,7 +77,6 @@
       25% { transform: translateX(-8px); }
       75% { transform: translateX(8px); }
     }
-    /* 修正 1：藍、綠、黃三區各自明顯發光框線 */
     @keyframes areaGlowBlue {
       0%, 100% { stroke-width: 7; stroke-opacity: 1; filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.95)); }
       50% { stroke-width: 4; stroke-opacity: 0.45; filter: drop-shadow(0 0 2px rgba(37, 99, 235, 0.4)); }
@@ -236,7 +235,6 @@
     .center-toast.err .center-toast-card { background: #dc2626; color: #fff; animation: shakeErr 0.3s ease; }
     .center-toast.warn .center-toast-card { background: #eab308; color: #422006; animation: popCheck 0.28s ease; }
 
-    /* 修正 2：飄浮愛心與頂部溫和加油通知條 */
     #cheerLayer { position: fixed; inset: 0; pointer-events: none; z-index: 960; overflow: hidden; }
     .cheer-heart {
       position: fixed; bottom: 80px; font-size: 2.2rem; pointer-events: none;
@@ -263,7 +261,6 @@
       font-weight: 800; text-align: center;
     }
 
-    /* 修正 3：全版合照大圖彈窗 */
     .full-photo-modal {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.88);
       z-index: 940; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -888,7 +885,6 @@
         <rect x="0" y="0" width="760" height="470" fill="#e4f3e8" />
         <image href="${CONFIG.ASSETS.parkMapBg}" x="0" y="0" width="760" height="470" preserveAspectRatio="xMidYMid slice" />
 
-        <!-- 三大分區淡框（藍色博物館／綠色花園／黃色密林） -->
         <rect id="${svgId}_area_museum" x="18" y="18" width="438" height="226" rx="20" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" stroke-opacity="0.65" />
         <rect id="${svgId}_area_garden" x="18" y="258" width="438" height="194" rx="20" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="7 5" stroke-opacity="0.65" />
         <rect id="${svgId}_area_forest" x="472" y="18" width="270" height="434" rx="20" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5" stroke-opacity="0.65" />
@@ -1161,7 +1157,6 @@
       showCenterToast("ok", `📣 正解：${targetName}<br/>🎉 答對組別：${listHtml}`, 3200);
     }
 
-    // 修正 3：教師按下「打開全版合照地圖」→ 同步揭曉 4 組站位並開全版大圖
     async function teacherRevealFullPhoto() {
       playSFX("victory");
       const updates = { "state/photoRevealed": true };
@@ -1275,6 +1270,7 @@
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(upd);
     }
 
+    // === 修正 1：統一由教師端監聽 events 並轉寫 teams，避開 Firebase 學生寫入權限限制 ===
     function handleTeacherEvent(ev) {
       if (!ev || !ev.teamId) return;
       const tRef = fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${ev.teamId}`);
@@ -1282,8 +1278,12 @@
       const curErr = teamsData[ev.teamId]?.errCount || 0;
       if (ev.type === "LOCATE_PIN") {
         tRef.update({ selectedZoneId: ev.selectedZoneId, doneInRound: true });
+      } else if (ev.type === "PHOTO_DRAFT") {
+        tRef.update({ photoDraftZoneId: ev.selectedZoneId, currentNodeId: ev.selectedZoneId });
       } else if (ev.type === "PHOTO_LOCK") {
-        tRef.update({ photoDraftZoneId: ev.selectedZoneId, photoLocked: true });
+        tRef.update({ photoDraftZoneId: ev.selectedZoneId, currentNodeId: ev.selectedZoneId, photoLocked: true });
+      } else if (ev.type === "CHEER") {
+        tRef.update({ cheerEvent: { seat: ev.seat || "", name: ev.name || "隊友", ts: ev.ts || getServerNow() } });
       } else if (ev.type === "MATH_OK") {
         tRef.update({ score: curScore + 10, mood: "happy" });
       } else if (ev.type === "MATH_ERR") {
@@ -1348,7 +1348,6 @@
       const tid = getMyTeamId(); if (!tid) return;
       const myTeam = teamsData[tid] || {};
 
-      // 修正 1：隊長端收到建議 → 顯示黃色浮動提醒，且對應大區框線發光
       if (isMyCaptain() && roomState.phase === "CLUE_MAP" && !roomState.revealed) {
         const votes = myTeam.votes || {};
         const snap = JSON.stringify(votes);
@@ -1364,7 +1363,6 @@
         }
       }
 
-      // 修正 2：全組同步接收加油事件（飄愛心＋掌聲＋誰按的溫和小條）
       const ev = myTeam.cheerEvent;
       if (ev && ev.ts && ev.ts > lastCheerTs) {
         lastCheerTs = ev.ts;
@@ -1513,7 +1511,6 @@
       const dim = document.getElementById("studentParkMap_dimLayer"); if (dim) dim.innerHTML = "";
     }
 
-    // 縮小範圍道具卡
     document.getElementById("sZoomToolBtn").onclick = () => {
       if (!isMyCaptain() || zoomUsedLocal || roomState.phase !== "CLUE_MAP" || roomState.revealed) return;
       zoomUsedLocal = true;
@@ -1531,16 +1528,13 @@
       showCenterToast("ok", "🔍 已開啟縮小範圍卡！<br/>亮著的區域就是正確分區");
     };
 
-    // 修正 2：寫入完整的 cheerEvent，讓同組每台平板都收到「誰幫我們加油」＋飄愛心
+    // === 修正 2：加油按鈕改走 pushStudentEvent ===
     document.getElementById("sCheerBtn").onclick = () => {
       const tid = getMyTeamId(); if (!tid) return;
       playSFX("cheer");
-      fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${tid}/cheerEvent`).set({
-        seat: mySeat, name: myName, ts: getServerNow()
-      }).catch(() => {});
+      pushStudentEvent({ type: "CHEER", name: myName });
     };
 
-    // 修正 3：隊長按下「🔒 鎖定合照位置」
     document.getElementById("sPhotoLockBtn").onclick = () => {
       const tid = getMyTeamId(); if (!tid || !isMyCaptain() || roomState.phase !== "PLAZA_GATHER") return;
       const zoneId = teamsData[tid]?.photoDraftZoneId || "zone_plaza";
@@ -1584,7 +1578,6 @@
       }
       if (!roomState.revealed) lastRevealedFlag = false;
 
-      // 修正 3：教師揭曉全版合照地圖時，學生端同步自動彈出全版合照
       if (phase === "PLAZA_GATHER" && roomState.photoRevealed && !lastPhotoRevealedFlag) {
         lastPhotoRevealedFlag = true;
         playSFX("victory");
@@ -1772,7 +1765,6 @@
       }
     };
 
-    // 修正 3：私下試站時，組員與隊長都能看到自家 photoDraftZoneId 移動，但看不到別組；教師揭曉後才全部顯示
     function renderRpgCharacters(svgId) {
       const layer = document.getElementById(`${svgId}_rpgLayer`); if (!layer) return;
       const offsets = { T1: [-22, -22], T2: [22, -22], T3: [-22, 20], T4: [22, 20] };
@@ -1802,7 +1794,6 @@
       });
     }
 
-    // 修正 1：組員提示時，對應地標光圈＋所屬大區（藍／綠／黃）框線同步亮起！
     function renderVoteHalos(svgId) {
       const layer = document.getElementById(`${svgId}_voteLayer`); if (!layer) return;
       layer.innerHTML = "";
@@ -1853,7 +1844,7 @@
         const tid = getMyTeamId();
         if (!tid) return;
 
-        // 修正 3：結算自由拍照模式 → 直接寫入 photoDraftZoneId，同組所有成員即時看到小人移動
+        // === 修正 3：結算試站點擊改走 pushStudentEvent ===
         if (roomState.phase === "PLAZA_GATHER") {
           if (roomState.photoRevealed) return;
           if (!isMyCaptain()) {
@@ -1865,7 +1856,7 @@
             return;
           }
           playSFX("walk");
-          fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${tid}/photoDraftZoneId`).set(zId).catch(() => {});
+          pushStudentEvent({ type: "PHOTO_DRAFT", selectedZoneId: zId });
           showCenterToast("ok", `📸 試站到【${CONFIG.ZONES[zId].label}】<br/>滿意就按上方「🔒 鎖定合照位置」`, 1400);
           return;
         }
