@@ -77,6 +77,18 @@
       25% { transform: translateX(-8px); }
       75% { transform: translateX(8px); }
     }
+    @keyframes zoneGlow {
+      0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+      50% { stroke-opacity: 0.35; stroke-width: 8; }
+    }
+    @keyframes votePulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.22); opacity: 0.4; }
+    }
+    .zone-hint-glow {
+      animation: zoneGlow 1.1s ease-in-out infinite !important;
+      stroke: #f59e0b !important;
+    }
     .container { max-width: 1400px; margin: 14px auto; padding: 0 14px 28px; }
     .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
     .hidden { display: none !important; }
@@ -94,28 +106,41 @@
 
     .map-wrap {
       width: 100%; border-radius: 14px; overflow: hidden;
-      border: 2px solid #cbd5e1; background: #eef6f7;
+      border: 2px solid #94a3b8; background: #dcefe6; position: relative;
+      box-shadow: inset 0 0 18px rgba(15, 76, 92, 0.08);
     }
     svg.park-map { width: 100%; height: auto; display: block; }
     .pin-group { cursor: pointer; }
     .pin-inner { transition: transform 0.14s ease; transform-box: fill-box; transform-origin: center; }
-    .pin-group:hover .pin-inner { transform: scale(1.14); }
+    .pin-group:hover .pin-inner { transform: scale(1.12); }
     .pin-circle { stroke: #fff; stroke-width: 2.8; }
     .pin-text { font-size: 12px; font-weight: 800; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-    .pin-caption { font-size: 11px; font-weight: 800; fill: #0f172a; text-anchor: middle; pointer-events: none; }
-    .rpg-token { transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .rpg-bounce circle { animation: bounceJoy 0.6s ease-in-out infinite; }
+    .pin-caption {
+      font-size: 11px; font-weight: 800; fill: #0f172a; text-anchor: middle; pointer-events: none;
+      paint-order: stroke; stroke: #ffffff; stroke-width: 3.2px; stroke-linejoin: round;
+    }
+    .vote-halo {
+      fill: #facc15; opacity: 0.45; transform-box: fill-box; transform-origin: center;
+      animation: votePulse 1.3s ease-in-out infinite; pointer-events: none;
+    }
+    .rpg-token { transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+    .rpg-bounce .tok-body { animation: bounceJoy 0.6s ease-in-out infinite; }
 
     .clue-tag { font-size: 0.78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
     .hint-card {
       margin-top: 12px; border: 2px solid #bae6fd; background: #f0f9ff; border-radius: 12px; padding: 10px 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
+    .math-cheat {
+      background: #fefce8; border: 1.5px dashed #eab308; border-radius: 10px; padding: 8px 10px;
+      font-size: 0.85rem; font-weight: 700; color: #713f12; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
     .visual-box {
       border: 1.5px solid #bae6fd; border-radius: 12px; background: #f0f9ff;
       padding: 10px; text-align: center; margin: 10px 0;
     }
-    .visual-box img { max-width: 100%; max-height: 220px; border-radius: 8px; object-fit: cover; display: block; margin: 0 auto; }
+    .visual-box img { max-width: 100%; max-height: 210px; border-radius: 8px; object-fit: cover; display: block; margin: 0 auto; }
     .opt-btn {
       width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1;
       border-radius: 11px; padding: 11px 13px; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-bottom: 8px;
@@ -124,9 +149,7 @@
     .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
     .opt-btn.picked { border-color: var(--accent); background: #fffbeb; }
     .opt-btn.locked-ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
-    .opt-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-    .hotspot-inner { transition: transform 0.14s ease; transform-box: fill-box; transform-origin: center; cursor: pointer; }
-    .hotspot-btn:hover .hotspot-inner { transform: scale(1.16); }
+    .opt-btn:disabled { opacity: 0.72; cursor: not-allowed; }
 
     .team-status-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
     .team-status-table th, .team-status-table td { border: 1px solid #cbd5e1; padding: 7px 6px; text-align: center; vertical-align: middle; }
@@ -134,7 +157,7 @@
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-wait { background: #f1f5f9; color: #475569; }
-    .badge-err { background: #fee2e2; color: #991b1b; }
+    .badge-think { background: #fef9c3; color: #854d0e; }
     .badge-cap { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
     .input, .select { padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #fff; }
     .select-sm { padding: 3px 6px; font-size: 0.78rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; }
@@ -160,7 +183,7 @@
       border-radius: 10px; padding: 9px 12px; font-size: 0.92rem; font-weight: 800; margin-bottom: 10px;
     }
     .member-banner {
-      background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #334155;
+      background: #e0f2fe; border: 1.5px solid #38bdf8; color: #0c4a6e;
       border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; font-weight: 700; margin-bottom: 10px;
     }
     .ctrl-group {
@@ -176,53 +199,49 @@
     }
     .center-toast.show { opacity: 1; }
     .center-toast-card {
-      padding: 20px 30px; border-radius: 20px; font-size: 1.25rem; font-weight: 900;
+      padding: 20px 30px; border-radius: 20px; font-size: 1.2rem; font-weight: 900;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28); text-align: center; max-width: 88vw;
       border: 4px solid #fff;
     }
     .center-toast.ok .center-toast-card { background: #16a34a; color: #fff; animation: popCheck 0.28s ease; }
     .center-toast.err .center-toast-card { background: #dc2626; color: #fff; animation: shakeErr 0.3s ease; }
 
-    /* === 真・九宮格切片拼圖面板 === */
+    /* 地圖兩段式確認氣泡 */
+    .map-confirm-bar {
+      margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #f59e0b;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      animation: popCheck 0.22s ease;
+    }
+
+    /* 真・九宮格切片拼圖面板 */
     .puzzle-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
       width: 100%; max-width: 360px; margin: 10px auto; background: #0f172a; padding: 4px; border-radius: 12px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
       transition: gap 0.4s ease, padding 0.4s ease;
     }
-    .puzzle-grid.complete {
-      gap: 0px;
-      padding: 0px;
-      overflow: hidden;
-    }
+    .puzzle-grid.complete { gap: 0; padding: 0; overflow: hidden; }
     .puzzle-tile {
       aspect-ratio: 4/3; border-radius: 4px; display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 0.92rem; position: relative; overflow: hidden;
-      background-color: #1e293b; color: #94a3b8;
-      background-repeat: no-repeat;
+      background-color: #1e293b; color: #94a3b8; background-repeat: no-repeat;
       transition: border-radius 0.4s ease;
     }
     .puzzle-grid.complete .puzzle-tile { border-radius: 0; }
     .puzzle-tile.unlocked {
-      background-size: 300% 300%;
-      color: transparent;
-      cursor: pointer;
-      animation: popCheck 0.45s ease;
+      background-size: 300% 300%; color: transparent; cursor: pointer; animation: popCheck 0.45s ease;
     }
     .puzzle-tile.unlocked .tile-caption {
       position: absolute; inset: auto 0 0 0;
       background: rgba(15, 23, 42, 0.78); color: #fff;
       font-size: 0.72rem; font-weight: 700; text-align: center;
-      padding: 3px 4px; opacity: 0; transition: opacity 0.2s ease;
-      pointer-events: none;
+      padding: 3px 4px; opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
     }
     .puzzle-tile.unlocked:hover .tile-caption,
     .puzzle-tile.unlocked:active .tile-caption,
-    .puzzle-tile.unlocked.show-cap .tile-caption {
-      opacity: 1;
-    }
+    .puzzle-tile.unlocked.show-cap .tile-caption { opacity: 1; }
 
-    /* 結算完整紀念圖與下載區 */
     .memorial-showcase {
       max-width: 560px; margin: 14px auto; padding: 14px;
       background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px;
@@ -232,9 +251,8 @@
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
     }
 
-    /* 結算頒獎台與紙花 */
     #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 950; }
-    .award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
     .award-card {
       border: 2px solid #eab308; background: #fefce8; border-radius: 14px; padding: 12px; text-align: center;
     }
@@ -256,12 +274,15 @@
     <div id="centerToastCard" class="center-toast-card"></div>
   </div>
 
-  <!-- 蝙蝠生態保育圖文卡彈窗 -->
+  <!-- 蝙蝠生態保育圖文卡彈窗（含語音朗讀） -->
   <div id="batInfoModal" class="bat-modal-bg hidden">
     <div class="bat-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <span class="clue-tag" id="batModalTag">蝙蝠保育小卡</span>
-        <button class="btn btn-outline btn-sm" onclick="closeBatModal()">關閉</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-sm" id="batModalReadBtn">🔊 朗讀</button>
+          <button class="btn btn-outline btn-sm" onclick="closeBatModal()">關閉</button>
+        </div>
       </div>
       <h3 id="batModalTitle" style="margin:4px 0 8px;">標題</h3>
       <div id="batModalBody" style="font-size:0.96rem;line-height:1.6;color:var(--ink);"></div>
@@ -272,7 +293,7 @@
   <header>
     <div class="brand">
       <h1>百年水道緊急修復與生態守護戰</h1>
-      <p>國小四年級連線協作 RPG｜暗蓋揭示防抄 × 九宮格拼圖收集</p>
+      <p>國小四年級連線協作 RPG｜可愛動物小隊 × 輪換隊長 × 防誤觸鷹架</p>
     </div>
     <div class="hud">
       <div class="pill" id="roomPill">房號：--</div>
@@ -336,7 +357,7 @@
             <div class="qr-box" id="tQrBox">QR 載入中…</div>
             <div style="flex:1;min-width:240px;">
               <h3 style="margin:0 0 6px;">學生掃碼加入（房號：<span id="tRoomCodeBig" style="color:var(--primary);letter-spacing:0.1em;">------</span>）</h3>
-              <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">學生掃描後會自動帶入房號，只需填寫座號與姓名即可進房。</p>
+              <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">每 2 關系統會自動輪換小隊長（1–2、3–4、5–6、7＋隱藏關），讓每位組員都能輪流主導！</p>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
                 <label style="font-size:0.9rem;font-weight:700;">
                   每組自選上限：
@@ -363,7 +384,7 @@
         </div>
       </div>
 
-      <!-- 教師端左右並排：左地圖+RPG小人、右題目+監控表+拼圖進度 -->
+      <!-- 教師端左右並排 -->
       <div id="tGamePlayGrid" class="teacher-play-grid hidden">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -371,21 +392,21 @@
             <span class="clue-tag" id="tDoneCountBadge">已完成 0 / 4 組</span>
           </div>
           <div class="map-wrap" id="teacherMapMount"></div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--muted);">
-            <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ef4444;margin-right:4px;"></span>1 第 1 組</span>
-            <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2563eb;margin-right:4px;"></span>2 第 2 組</span>
-            <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#16a34a;margin-right:4px;"></span>3 第 3 組</span>
-            <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#d97706;margin-right:4px;"></span>4 第 4 組</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:0.86rem;font-weight:800;color:var(--ink);">
+            <span>🦊 <span style="color:#ef4444;">第 1 組 狐狸隊</span></span>
+            <span>🦦 <span style="color:#2563eb;">第 2 組 水獺隊</span></span>
+            <span>🐸 <span style="color:#16a34a;">第 3 組 青蛙隊</span></span>
+            <span>🦇 <span style="color:#d97706;">第 4 組 蝙蝠隊</span></span>
           </div>
         </div>
 
         <div>
           <div class="card" id="tMissionPreview"></div>
           <div class="card">
-            <h3 style="margin:0 0 6px;">各組完成狀態與情緒指標</h3>
+            <h3 style="margin:0 0 6px;">各組完成狀態與討論進度</h3>
             <table class="team-status-table">
               <thead>
-                <tr><th>組別</th><th>組員與 👑 隊長</th><th>移動／作答狀態</th><th>情緒指標</th><th>得分</th></tr>
+                <tr><th>動物小隊</th><th>組員與 👑 本輪隊長</th><th>移動／作答狀態</th><th>學習狀態</th><th>得分</th></tr>
               </thead>
               <tbody id="tTeamTableBody"></tbody>
             </table>
@@ -398,10 +419,10 @@
         </div>
       </div>
 
-      <!-- 教師端結算頒獎台與完整紀念圖 -->
+      <!-- 教師端結算頒獎台 -->
       <div id="tFinalAwardCard" class="card hidden" style="text-align:center;">
         <h2 style="margin:0;color:var(--primary);">🎉 恭喜全班完成《百年水道緊急修復與生態守護戰》！</h2>
-        <p style="color:var(--muted);margin:6px 0 12px;">四組小人已在水道廣場歡呼會合，完整百年水道紀念主視覺也全部揭曉！</p>
+        <p style="color:var(--muted);margin:6px 0 12px;">四支動物小隊已在水道廣場歡呼會合，完整百年水道紀念主視覺也全部揭曉！</p>
         <div class="memorial-showcase">
           <img id="tMemorialFullImg" class="memorial-full-img" src="./assets/memorial-puzzle.jpg?v=2" alt="百年水道守護紀念圖" />
           <div style="margin-top:12px;">
@@ -419,7 +440,7 @@
           <h2 style="margin:0;">歡迎，<span id="sMyIdentity"></span>！</h2>
           <span class="clue-tag" id="sMyTeamBadge">尚未選組</span>
         </div>
-        <p style="color:var(--muted);margin:6px 0 12px;">請先點選你要加入的小組，或等待老師按「隨機平均分組」。</p>
+        <p style="color:var(--muted);margin:6px 0 12px;">請點選你要加入的可愛動物小隊，或等待老師按「隨機平均分組」。</p>
         <div class="team-grid" id="sTeamPickGrid"></div>
         <div class="roster-grid" id="sLobbyRosterGrid"></div>
       </div>
@@ -432,8 +453,21 @@
 
       <div class="grid-2 hidden" id="sPlayArea">
         <div class="card">
-          <h3 style="margin:0 0 8px;">園區互動地圖（作答時僅顯示本組小人，防互抄！）</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <h3 style="margin:0;">園區互動地圖（先預覽再出發，防誤觸！）</h3>
+            <span class="clue-tag" id="sVoteTipTag">💡 點地標可舉手建議</span>
+          </div>
           <div class="map-wrap" id="studentMapMount"></div>
+
+          <!-- 兩段式確認條（僅小隊長點擊時顯示） -->
+          <div id="sMapConfirmBar" class="map-confirm-bar hidden">
+            <span id="sMapConfirmText" style="font-weight:800;color:#78350f;">確定要出發到這裡嗎？</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" id="sMapCancelBtn">再看看</button>
+              <button class="btn btn-success btn-sm" id="sMapGoBtn">🚀 確認出發</button>
+            </div>
+          </div>
+
           <div style="margin-top:10px;">
             <div style="font-size:0.86rem;font-weight:800;color:var(--muted);text-align:center;">🧩 百年水道紀念拼圖（已解鎖 <span id="sPuzzleCount">0</span> / 9）</div>
             <div class="puzzle-grid" id="sPuzzleGrid"></div>
@@ -443,9 +477,12 @@
 
         <div class="card">
           <div id="sRoleBanner"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="clue-tag" id="sPhaseTag">任務</span>
-            <span style="font-weight:800;color:var(--primary);" id="sTeamScore">得分：0</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn btn-outline btn-sm" id="sReadClueBtn">🔊 唸題目</button>
+              <span style="font-weight:800;color:var(--primary);" id="sTeamScore">得分：0</span>
+            </div>
           </div>
           <h3 id="sMissionTitle" style="margin:6px 0 8px;">任務標題</h3>
           <div class="visual-box" id="sVisualBox"></div>
@@ -457,12 +494,12 @@
               <span class="clue-tag">💡 本關觀察提示卡</span>
               <div id="sHintText" style="font-size:0.88rem;margin-top:4px;font-weight:700;">對照特徵與位置線索，跟組員討論後再由小隊長點擊！</div>
             </div>
-            <button class="btn btn-outline btn-sm" id="sReadHintBtn">🔊 唸給組員聽</button>
+            <button class="btn btn-outline btn-sm" id="sReadHintBtn">🔊 唸提示</button>
           </div>
         </div>
       </div>
 
-      <!-- 學生端結算頒獎台與完整紀念圖 -->
+      <!-- 學生端結算頒獎台 -->
       <div id="sFinalAwardCard" class="card hidden" style="text-align:center;">
         <h2 style="margin:0;color:var(--primary);">🎉 恭喜破關！你們是百年水道守護隊！</h2>
         <div class="memorial-showcase">
@@ -505,19 +542,20 @@
         batConservation: "./assets/bat-conservation.jpg?v=2"
       },
       ZONES: {
-        zone_a_filter:   { label: "A館 快濾池室", x: 100, y: 115 },
-        zone_b_cylinder: { label: "B館 快濾筒室", x: 220, y: 115 },
-        zone_c_pump:     { label: "C館 送出唧筒室", x: 345, y: 115 },
-        zone_hamano:     { label: "濱野彌四郎碑座", x: 220, y: 190 },
-        zone_yatta:      { label: "八田水池", x: 145, y: 345 },
-        zone_plaza:      { label: "水道廣場", x: 330, y: 345 },
-        zone_stairs:     { label: "天空的階梯", x: 605, y: 120 },
-        zone_bat:        { label: "高地淨水池", x: 605, y: 245 },
-        zone_drinking:   { label: "飲濱室／藝術沙坑", x: 605, y: 375 }
+        zone_a_filter:   { label: "A館 快濾池室", x: 100, y: 122, areaId: "area_museum" },
+        zone_b_cylinder: { label: "B館 快濾筒室", x: 220, y: 122, areaId: "area_museum" },
+        zone_c_pump:     { label: "C館 送出唧筒室", x: 345, y: 122, areaId: "area_museum" },
+        zone_hamano:     { label: "濱野彌四郎碑座", x: 220, y: 196, areaId: "area_museum" },
+        zone_yatta:      { label: "八田水池", x: 145, y: 348, areaId: "area_garden" },
+        zone_plaza:      { label: "水道廣場", x: 330, y: 348, areaId: "area_garden" },
+        zone_stairs:     { label: "天空的階梯", x: 605, y: 125, areaId: "area_forest" },
+        zone_bat:        { label: "高地淨水池", x: 605, y: 248, areaId: "area_forest" },
+        zone_drinking:   { label: "飲濱室／藝術沙坑", x: 605, y: 376, areaId: "area_forest" }
       },
       TEAM_IDS: ["T1", "T2", "T3", "T4"],
       TEAM_COLORS: { T1: "#ef4444", T2: "#2563eb", T3: "#16a34a", T4: "#d97706" },
-      TEAM_LABELS: { T1: "第 1 組", T2: "第 2 組", T3: "第 3 組", T4: "第 4 組" },
+      TEAM_EMOJIS: { T1: "🦊", T2: "🦦", T3: "🐸", T4: "🦇" },
+      TEAM_LABELS: { T1: "🦊 狐狸隊", T2: "🦦 水獺隊", T3: "🐸 青蛙隊", T4: "🦇 蝙蝠隊" },
       PUZZLE_NAMES: ["階梯高度", "通氣管", "A館快濾池", "B館快濾筒", "C館唧筒", "濱野碑座", "飲濱室", "蝙蝠守護", "水源糾察"],
       MISSIONS: [
         {
@@ -525,7 +563,12 @@
           title: "第 1 站：天空的階梯有多高？（公分／公尺換算）",
           imgKey: "skyStairs", fallbackNote: "示意：往高地延伸的長階梯",
           hint: "提示：1 公尺＝100 公分，先算 125 × 8 是幾公分，再換成公尺；階梯在右側密林區上方！",
-          clue: "情報任務：通往高地淨水池的長階梯，若每階高度為 <strong>8 公分</strong>、示意圖共有 <strong>125 階</strong>，總高度是幾公尺？並請小隊長在地圖點出正確位置！",
+          clue: "📏 情報任務：通往高地淨水池的長階梯，若每階高度為 <strong>8 公分</strong>、示意圖共有 <strong>125 階</strong>，總高度是幾公尺？並請小隊長在地圖點出正確位置！",
+          mathCheat: "📐 位值換算小抄：1 公尺 ＝ 100 公分（公分 ÷ 100 ＝ 公尺）",
+          mathHints: [
+            "🪜 拆解提示 1：先算 125 × 8 ＝ 多少？（提示：是一個整千的數字喔！）",
+            "🪜 拆解提示 2：1000 公分 ÷ 100 ＝ 10 公尺！現在再選一次看看。"
+          ],
           mathOptions: [
             { text: "10 公尺（125 × 8 ＝ 1000 公分 ＝ 10 公尺）", ok: true },
             { text: "100 公尺（125 × 8 ＝ 1000 公分 ＝ 100 公尺）", ok: false },
@@ -537,7 +580,12 @@
           title: "第 2 站：屋頂鑄鐵通氣管（公斤計算＋公噸彩蛋）",
           imgKey: "reservoirFort", fallbackNote: "示意：天然石塊碉堡與屋頂通氣管",
           hint: "提示：50 × 40 ＝ 2000 公斤，每 1000 公斤就是 1 公噸；高地淨水池就在階梯下方！",
-          clue: "情報任務：高地淨水池屋頂排列著鑄鐵通氣管。若某次巡檢有 <strong>50 根</strong>、每根重 <strong>40 公斤</strong>，總共重幾公斤？（1000 公斤 ＝ 1 公噸）",
+          clue: "⚖️ 情報任務：高地淨水池屋頂排列著鑄鐵通氣管。若某次巡檢有 <strong>50 根</strong>、每根重 <strong>40 公斤</strong>，總共重幾公斤？（1000 公斤 ＝ 1 公噸）",
+          mathCheat: "⚖️ 重量換算小抄：1 公噸 ＝ 1000 公斤（5 × 4 ＝ 20，後面補兩個 0）",
+          mathHints: [
+            "🪜 拆解提示 1：50 × 40 可以先算 5 × 4 ＝ 20，後面再補上兩個 0！",
+            "🪜 拆解提示 2：50 × 40 ＝ 2000 公斤，也就是 2 公噸喔！"
+          ],
           mathOptions: [
             { text: "2000 公斤（也就是 2 公噸）", ok: true },
             { text: "200 公斤（也就是 0.2 公噸）", ok: false },
@@ -549,7 +597,7 @@
           title: "第 3 站：淨水四步驟的第一道關卡",
           imgKey: "purification4", fallbackNote: "示意：淨水四步驟剖面",
           hint: "提示：博物館區由左至右依序是 A、B、C 三館，最先進入的是最左邊那棟！",
-          clue: "情報任務：原水進入博物館區後，必須經過 <strong>混凝 → 沉澱 → 過濾 → 消毒</strong>。請小隊長在地圖點出位於博物館區最前段、負責初步快速過濾的建築！",
+          clue: "💧 情報任務：原水進入博物館區後，必須經過 <strong>混凝 → 沉澱 → 過濾 → 消毒</strong>。請在地圖點出位於博物館區最前段、負責初步快速過濾的建築！",
           mathOptions: []
         },
         {
@@ -557,7 +605,7 @@
           title: "第 4 站：西式屋架與 14 座大型快濾桶",
           imgKey: "bHallCylinders", fallbackNote: "示意：紅磚英式砌法與大型快濾筒",
           hint: "提示：題目說它「夾在 A 館與 C 館之間」，就在博物館區正中間喔！",
-          clue: "情報任務：它夾在 A 館與 C 館之間，牆面採英式砌法並用鋼條繫螺絲補強，內部保存著珍貴的快濾筒設備！請小隊長在地圖上點出它。",
+          clue: "🧱 情報任務：它夾在 A 館與 C 館之間，牆面採英式砌法並用鋼條繫螺絲補強，內部保存著珍貴的快濾筒設備！請在地圖上點出它。",
           mathOptions: []
         },
         {
@@ -565,7 +613,7 @@
           title: "第 5 站：突發警報！乾淨水加壓送不上去",
           imgKey: "cHallPumpRoom", fallbackNote: "示意：藍色大型馬達加壓送水設備",
           hint: "提示：前段是 A、B 館，負責最後「加壓送出」的是博物館區最右邊那一館！",
-          clue: "情報任務：前段過濾都正常，但乾淨水無法加壓送到高地淨水池！請小隊長點出位於博物館區後段、負責「加壓送出」的設施。",
+          clue: "⚙️ 情報任務：前段過濾都正常，但乾淨水無法加壓送到高地淨水池！請點出位於博物館區後段、負責「加壓送出」的設施。",
           mathOptions: []
         },
         {
@@ -573,7 +621,7 @@
           title: "第 6 站：飲水思源！臺南水道設計推手",
           imgKey: "hamanoStatue", fallbackNote: "示意：紀念工程師碑座與銅牌",
           hint: "提示：看藍色博物館區的下方中央，有個寫著「碑」字的圓圈！",
-          clue: "情報任務：自來水終止了許多傳染病流行。請小隊長在地圖點出紀念「臺南水道」關鍵規劃者、位於博物館區核心節點的碑座！",
+          clue: "🏛️ 情報任務：自來水終止了許多傳染病流行。請在地圖點出紀念「臺南水道」關鍵規劃者、位於博物館區核心節點的碑座！",
           mathOptions: []
         },
         {
@@ -581,7 +629,7 @@
           title: "第 7 站：密林區休憩與歷史連結",
           imgKey: "cHallExterior", fallbackNote: "示意：綠蔭休憩空間",
           hint: "提示：往黃色密林區最下方找「飲」字地標！",
-          clue: "情報任務：走出紅磚建築區，想在樹蔭下補充水分休息、同時名稱呼應濱野彌四郎的地方在哪裡？請小隊長在地圖上點出來！",
+          clue: "🌳 情報任務：走出紅磚建築區，想在樹蔭下補充水分休息、同時名稱呼應濱野彌四郎的地方在哪裡？請在地圖上點出來！",
           mathOptions: []
         }
       ],
@@ -599,10 +647,10 @@
         ]
       },
       WATER_GUARD_ITEMS: [
-        { id: "g1", text: "工廠將有毒廢水偷排進溪流", bad: true },
-        { id: "g2", text: "在保護區內放養牛豬雞鴨並排泄", bad: true },
-        { id: "g3", text: "在水源地旁烤肉並丟棄垃圾", bad: true },
-        { id: "g4", text: "政府進行保護水質安全的水利工程建設", bad: false }
+        { id: "g1", text: "🏭 工廠將有毒廢水偷排進溪流", bad: true },
+        { id: "g2", text: "🐄 在保護區內放養牛豬雞鴨並排泄", bad: true },
+        { id: "g3", text: "🗑️ 在水源地旁烤肉並丟棄垃圾", bad: true },
+        { id: "g4", text: "🛠️ 政府進行保護水質安全的水利工程建設", bad: false }
       ]
     };
 
@@ -616,27 +664,18 @@
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = "百年水道守護紀念圖.jpg";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
         showCenterToast("ok", "📥 已下載紀念圖！<br/>歡迎分享給爸爸媽媽看");
       } catch (e) {
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "百年水道守護紀念圖.jpg";
-        a.target = "_blank";
-        a.click();
+        a.href = url; a.download = "百年水道守護紀念圖.jpg"; a.target = "_blank"; a.click();
       }
     };
 
-    // 固定隨機種子洗牌（同組同題順序固定、但不同組順序不同）
     function seededShuffle(arr, seedStr) {
       let h = 2166136261;
-      for (let i = 0; i < seedStr.length; i++) {
-        h ^= seedStr.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
         h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
@@ -646,9 +685,8 @@
       return copy;
     }
 
-    // 置中浮動提示
     let toastTimer = null;
-    function showCenterToast(type, htmlMsg, ms = 1900) {
+    function showCenterToast(type, htmlMsg, ms = 2100) {
       const box = document.getElementById("centerToast");
       const card = document.getElementById("centerToastCard");
       box.className = `center-toast show ${type}`;
@@ -657,28 +695,20 @@
       toastTimer = setTimeout(() => { box.classList.remove("show"); }, ms);
     }
 
-    // 彩帶紙花特效
     function fireConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const pieces = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 200,
+        x: Math.random() * canvas.width, y: -20 - Math.random() * 200,
         r: 5 + Math.random() * 6,
         c: ["#ef4444", "#2563eb", "#16a34a", "#facc15", "#a855f7"][Math.floor(Math.random() * 5)],
-        vy: 3 + Math.random() * 4,
-        vx: -2 + Math.random() * 4
+        vy: 3 + Math.random() * 4, vx: -2 + Math.random() * 4
       }));
       let frames = 0;
       function tick() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx; p.y += p.vy;
-          ctx.fillStyle = p.c;
-          ctx.fillRect(p.x, p.y, p.r, p.r);
-        });
+        pieces.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r); });
         frames++;
         if (frames < 180) requestAnimationFrame(tick);
         else ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -686,33 +716,103 @@
       tick();
     }
 
-    // 共用 SVG 地圖
+    // === 精緻分層 SVG 插畫地圖 ===
     function buildParkMapSvg(svgId) {
       return `
       <svg id="${svgId}" class="park-map" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <filter id="${svgId}_shadow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.22"/>
+          <filter id="${svgId}_shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.25"/>
           </filter>
+          <linearGradient id="${svgId}_grass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e4f3e8"/>
+            <stop offset="100%" stop-color="#c9e4d1"/>
+          </linearGradient>
+          <linearGradient id="${svgId}_water" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7dd3fc"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+          <linearGradient id="${svgId}_brick" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c2410c"/>
+            <stop offset="100%" stop-color="#9a3412"/>
+          </linearGradient>
         </defs>
-        <rect x="0" y="0" width="760" height="470" fill="#eef6f7" />
-        <rect x="20" y="20" width="435" height="220" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4" />
-        <text x="36" y="45" font-size="14" font-weight="800" fill="#1e40af">一、博物館區（水源地淨水廠區）</text>
-        <rect x="20" y="255" width="435" height="195" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4" />
-        <text x="36" y="280" font-size="14" font-weight="800" fill="#166534">二、花園區（水池與水道廣場）</text>
-        <rect x="472" y="20" width="268" height="430" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" />
-        <text x="488" y="45" font-size="14" font-weight="800" fill="#92400e">三、密林區與高地淨水池</text>
-        <path d="M 100 115 L 220 115 L 345 115 L 220 190 L 145 345 L 330 345 L 605 120 L 605 245 L 605 375"
-              fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="6 6" />
-        <g class="pin-group" data-id="zone_a_filter" transform="translate(100,115)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">A</text><text class="pin-caption" y="34">A館 快濾池</text></g></g>
-        <g class="pin-group" data-id="zone_b_cylinder" transform="translate(220,115)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">B</text><text class="pin-caption" y="34">B館 快濾筒</text></g></g>
-        <g class="pin-group" data-id="zone_c_pump" transform="translate(345,115)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">C</text><text class="pin-caption" y="34">C館 送出唧筒</text></g></g>
-        <g class="pin-group" data-id="zone_hamano" transform="translate(220,190)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#1d4ed8" filter="url(#${svgId}_shadow)"/><text class="pin-text">碑</text><text class="pin-caption" y="34">濱野彌四郎碑座</text></g></g>
-        <g class="pin-group" data-id="zone_yatta" transform="translate(145,345)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#16a34a" filter="url(#${svgId}_shadow)"/><text class="pin-text">池</text><text class="pin-caption" y="34">八田水池</text></g></g>
-        <g class="pin-group" data-id="zone_plaza" transform="translate(330,345)"><g class="pin-inner"><circle class="pin-circle" r="25" fill="#15803d" filter="url(#${svgId}_shadow)"/><text class="pin-text">廣</text><text class="pin-caption" y="38">水道廣場</text></g></g>
-        <g class="pin-group" data-id="zone_stairs" transform="translate(605,120)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#d97706" filter="url(#${svgId}_shadow)"/><text class="pin-text">階</text><text class="pin-caption" y="34">天空的階梯</text></g></g>
-        <g class="pin-group" data-id="zone_bat" transform="translate(605,245)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#b45309" filter="url(#${svgId}_shadow)"/><text class="pin-text">池</text><text class="pin-caption" y="34">高地淨水池</text></g></g>
-        <g class="pin-group" data-id="zone_drinking" transform="translate(605,375)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#d97706" filter="url(#${svgId}_shadow)"/><text class="pin-text">飲</text><text class="pin-caption" y="34">飲濱室／沙坑</text></g></g>
+
+        <!-- 草地底層與小丘 -->
+        <rect x="0" y="0" width="760" height="470" fill="url(#${svgId}_grass)" />
+        <ellipse cx="610" cy="240" rx="180" ry="210" fill="#b7dcbf" opacity="0.55" />
+        <ellipse cx="145" cy="350" rx="95" ry="48" fill="url(#${svgId}_water)" opacity="0.45" />
+        <path d="M 185 352 Q 250 375 330 350 Q 430 315 510 270" fill="none" stroke="url(#${svgId}_water)" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+
+        <!-- 三大主題分區框（供 30 秒提示高亮使用） -->
+        <rect id="${svgId}_area_museum" x="18" y="18" width="438" height="226" rx="20" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" />
+        <text x="34" y="42" font-size="14" font-weight="800" fill="#1e40af">一、博物館區（紅磚淨水廠區）</text>
+
+        <rect id="${svgId}_area_garden" x="18" y="258" width="438" height="194" rx="20" fill="#dcfce7" fill-opacity="0.58" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="7 5" />
+        <text x="34" y="282" font-size="14" font-weight="800" fill="#166534">二、花園區（水池與水道廣場）</text>
+
+        <rect id="${svgId}_area_forest" x="472" y="18" width="270" height="434" rx="20" fill="#fef3c7" fill-opacity="0.58" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5" />
+        <text x="488" y="42" font-size="14" font-weight="800" fill="#92400e">三、密林區與高地淨水池</text>
+
+        <!-- 擬真裝飾插畫：紅磚建築群 (A/B/C 館) -->
+        <g opacity="0.88">
+          <rect x="64" y="76" width="72" height="36" rx="4" fill="url(#${svgId}_brick)" />
+          <polygon points="58,76 100,56 142,76" fill="#7c2d12" />
+          <rect x="184" y="76" width="72" height="36" rx="4" fill="url(#${svgId}_brick)" />
+          <polygon points="178,76 220,56 262,76" fill="#7c2d12" />
+          <rect x="309" y="76" width="72" height="36" rx="4" fill="url(#${svgId}_brick)" />
+          <polygon points="303,76 345,56 387,76" fill="#7c2d12" />
+          <!-- 煙囪 -->
+          <rect x="275" y="48" width="12" height="58" fill="#78350f" rx="2" />
+        </g>
+
+        <!-- 擬真裝飾：水道廣場同心圓噴泉 -->
+        <circle cx="330" cy="348" r="46" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+        <circle cx="330" cy="348" r="32" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+
+        <!-- 擬真裝飾：八田水池波紋 -->
+        <ellipse cx="145" cy="348" rx="54" ry="30" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" />
+        <path d="M115 344 Q130 338 145 344 T175 344" fill="none" stroke="#fff" stroke-width="2" opacity="0.7" />
+
+        <!-- 擬真裝飾：天空階梯立體感 -->
+        <g stroke="#92400e" stroke-width="2" opacity="0.65">
+          <line x1="575" y1="84" x2="635" y2="84" /><line x1="578" y1="92" x2="632" y2="92" />
+          <line x1="581" y1="100" x2="629" y2="100" /><line x1="584" y1="108" x2="626" y2="108" />
+        </g>
+
+        <!-- 擬真裝飾：高地淨水池石塊碉堡 -->
+        <rect x="556" y="205" width="98" height="32" rx="4" fill="#a8a29e" stroke="#57534e" stroke-width="2" />
+        <rect x="566" y="196" width="8" height="10" fill="#44403c" />
+        <rect x="588" y="196" width="8" height="10" fill="#44403c" />
+        <rect x="612" y="196" width="8" height="10" fill="#44403c" />
+        <rect x="634" y="196" width="8" height="10" fill="#44403c" />
+
+        <!-- 擬真裝飾：樹木剪影 -->
+        <g fill="#4d7c0f" opacity="0.45">
+          <circle cx="515" cy="95" r="18" /><circle cx="700" cy="110" r="22" />
+          <circle cx="512" cy="310" r="20" /><circle cx="705" cy="300" r="18" />
+          <circle cx="518" cy="405" r="16" /><circle cx="695" cy="410" r="20" />
+          <circle cx="55" cy="315" r="16" /><circle cx="422" cy="405" r="18" />
+        </g>
+
+        <!-- 巡檢步道虛線 -->
+        <path d="M 100 122 L 220 122 L 345 122 L 220 196 L 145 348 L 330 348 Q 480 280 605 125 L 605 248 L 605 376"
+              fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="7 7" opacity="0.65" />
+
+        <!-- 9 個互動地標 -->
+        <g class="pin-group" data-id="zone_a_filter" transform="translate(100,122)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">A</text><text class="pin-caption" y="34">A館 快濾池</text></g></g>
+        <g class="pin-group" data-id="zone_b_cylinder" transform="translate(220,122)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">B</text><text class="pin-caption" y="34">B館 快濾筒</text></g></g>
+        <g class="pin-group" data-id="zone_c_pump" transform="translate(345,122)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#2563eb" filter="url(#${svgId}_shadow)"/><text class="pin-text">C</text><text class="pin-caption" y="34">C館 送出唧筒</text></g></g>
+        <g class="pin-group" data-id="zone_hamano" transform="translate(220,196)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#1d4ed8" filter="url(#${svgId}_shadow)"/><text class="pin-text">碑</text><text class="pin-caption" y="34">濱野彌四郎碑座</text></g></g>
+        <g class="pin-group" data-id="zone_yatta" transform="translate(145,348)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#16a34a" filter="url(#${svgId}_shadow)"/><text class="pin-text">池</text><text class="pin-caption" y="34">八田水池</text></g></g>
+        <g class="pin-group" data-id="zone_plaza" transform="translate(330,348)"><g class="pin-inner"><circle class="pin-circle" r="25" fill="#15803d" filter="url(#${svgId}_shadow)"/><text class="pin-text">廣</text><text class="pin-caption" y="38">水道廣場</text></g></g>
+        <g class="pin-group" data-id="zone_stairs" transform="translate(605,125)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#d97706" filter="url(#${svgId}_shadow)"/><text class="pin-text">階</text><text class="pin-caption" y="34">天空的階梯</text></g></g>
+        <g class="pin-group" data-id="zone_bat" transform="translate(605,248)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#b45309" filter="url(#${svgId}_shadow)"/><text class="pin-text">池</text><text class="pin-caption" y="34">高地淨水池</text></g></g>
+        <g class="pin-group" data-id="zone_drinking" transform="translate(605,376)"><g class="pin-inner"><circle class="pin-circle" r="21" fill="#d97706" filter="url(#${svgId}_shadow)"/><text class="pin-text">飲</text><text class="pin-caption" y="34">飲濱室／沙坑</text></g></g>
+
+        <!-- 組員建議光圈與小徽章圖層 -->
+        <g id="${svgId}_voteLayer"></g>
+        <!-- 可愛動物小隊代表角色圖層 -->
         <g id="${svgId}_rpgLayer"></g>
       </svg>`;
     }
@@ -743,7 +843,6 @@
       }
     }
 
-    // 音效
     let soundEnabled = true;
     document.getElementById("audioToggleBtn").onclick = () => {
       soundEnabled = !soundEnabled;
@@ -790,6 +889,10 @@
     let roomState = {}, teamsData = {}, playersData = {};
     let scannedHotspots = new Set(), pickedGuards = new Set();
     let localBatQuizDone = false, localGuardDone = false;
+    let pendingConfirmZoneId = null;
+    let localMathErrCount = 0;
+    let hintGlowTimer = null;
+    let lastRoundKey = "";
 
     function getServerNow() { return Date.now() + serverTimeOffset; }
     function genRoomCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
@@ -809,40 +912,28 @@
     document.getElementById("teacherMapMount").innerHTML = buildParkMapSvg("teacherParkMap");
     document.getElementById("studentMapMount").innerHTML = buildParkMapSvg("studentParkMap");
 
-    // === 真・九宮格切片渲染函式 ===
     function renderPuzzleGrid(elId, unlockedCount) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const isComplete = unlockedCount >= 9;
-      el.classList.toggle("complete", isComplete);
+      const el = document.getElementById(elId); if (!el) return;
+      el.classList.toggle("complete", unlockedCount >= 9);
       const imgUrl = CONFIG.ASSETS.memorialPuzzle;
-
       el.innerHTML = CONFIG.PUZZLE_NAMES.map((name, i) => {
         const open = i < unlockedCount;
-        const col = i % 3;
-        const row = Math.floor(i / 3);
-        const posX = col * 50; // 0%, 50%, 100%
-        const posY = row * 50; // 0%, 50%, 100%
+        const posX = (i % 3) * 50, posY = Math.floor(i / 3) * 50;
         if (open) {
-          return `<div class="puzzle-tile unlocked"
-                       style="background-image:url('${imgUrl}'); background-position:${posX}% ${posY}%;"
-                       onclick="this.classList.toggle('show-cap')"
-                       title="${i + 1}. ${name}">
-                    <span class="tile-caption">${i + 1}. ${name}</span>
-                  </div>`;
+          return `<div class="puzzle-tile unlocked" style="background-image:url('${imgUrl}'); background-position:${posX}% ${posY}%;" onclick="this.classList.toggle('show-cap')" title="${i + 1}. ${name}"><span class="tile-caption">${i + 1}. ${name}</span></div>`;
         }
         return `<div class="puzzle-tile" title="尚未解鎖">🔒 ${i + 1}</div>`;
       }).join("");
     }
 
     function renderAwards(elId) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const sorted = CONFIG.TEAM_IDS.map(t => ({ t, score: teamsData[t]?.score || 0 })).sort((a, b) => b.score - a.score);
-      const titles = ["⚡ 閃電修復王", "🦇 蝙蝠守護神", "💧 水源糾察長", "🤝 最佳團隊獎"];
-      el.innerHTML = sorted.map((item, i) =>
-        `<div class="award-card"><div style="font-size:1.4rem;">${titles[i]}</div><div style="font-weight:900;color:${CONFIG.TEAM_COLORS[item.t]};font-size:1.15rem;margin-top:4px;">${CONFIG.TEAM_LABELS[item.t]}</div><div style="color:var(--muted);font-weight:800;">總分：${item.score} 分</div></div>`
-      ).join("");
+      const el = document.getElementById(elId); if (!el) return;
+      const sorted = CONFIG.TEAM_IDS.map(t => ({ t, score: teamsData[t]?.score || 0, err: teamsData[t]?.errCount || 0 })).sort((a, b) => b.score - a.score);
+      const badges = ["⚡ 閃電修復王", "🦇 蝙蝠守護神", "💧 水源糾察長", "🤝 最佳團結獎"];
+      el.innerHTML = sorted.map((item, i) => {
+        const bonusTag = item.err === 0 ? `<div class="badge badge-ok" style="margin-top:4px;">✨ 零失誤小隊</div>` : `<div class="badge badge-think" style="margin-top:4px;">💪 勇敢挑戰獎</div>`;
+        return `<div class="award-card"><div style="font-size:1.25rem;font-weight:900;">${badges[i]}</div><div style="font-weight:900;color:${CONFIG.TEAM_COLORS[item.t]};font-size:1.15rem;margin-top:4px;">${CONFIG.TEAM_LABELS[item.t]}</div><div style="color:var(--muted);font-weight:800;">總分：${item.score} 分</div>${bonusTag}</div>`;
+      }).join("");
     }
 
     function boot() {
@@ -886,7 +977,7 @@
       });
       const initTeams = {};
       CONFIG.TEAM_IDS.forEach(t => {
-        initTeams[t] = { label: CONFIG.TEAM_LABELS[t], score: 0, selectedZoneId: "", currentNodeId: "zone_a_filter", captainSeat: "", mood: "thinking", doneInRound: false };
+        initTeams[t] = { label: CONFIG.TEAM_LABELS[t], score: 0, errCount: 0, selectedZoneId: "", currentNodeId: "zone_a_filter", captainSeat: "", mood: "thinking", doneInRound: false, votes: {} };
       });
       await fbDb.ref(`waterworks_rooms/${currentRoom}/teams`).set(initTeams);
 
@@ -909,6 +1000,22 @@
       document.getElementById("tLogoutBtn").onclick = () => fbAuth.signOut().then(() => location.reload());
     }
 
+    // 依「第 1-2、3-4、5-6、7+隱藏關」自動輪換小隊長
+    function buildCaptainRotationUpdates(slotIndex) {
+      const updates = {};
+      CONFIG.TEAM_IDS.forEach(tid => {
+        const members = Object.entries(playersData)
+          .filter(([, p]) => p?.teamId === tid)
+          .sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0));
+        if (!members.length) return;
+        const capIdx = slotIndex % members.length;
+        const capKey = members[capIdx][0];
+        members.forEach(([sk]) => { updates[`players/${sk}/isCaptain`] = (sk === capKey); });
+        updates[`teams/${tid}/captainSeat`] = capKey;
+      });
+      return updates;
+    }
+
     async function teacherMainAction() {
       playSFX("click");
       const phase = roomState.phase || "LOBBY";
@@ -925,7 +1032,7 @@
       playSFX("reveal");
       const nextPuzzle = Math.min(9, Number(roomState.puzzleCount || 0) + 1);
       await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({ revealed: true, puzzleCount: nextPuzzle });
-      showCenterToast("ok", "📣 已公布本關結果！<br/>4 組小人移動位置揭曉＋翻開 1 塊紀念拼圖");
+      showCenterToast("ok", "📣 已公布本關結果！<br/>4 支動物小隊移動位置揭曉＋翻開 1 塊拼圖");
     }
 
     async function teacherRandomAssign() {
@@ -937,7 +1044,7 @@
       keys.forEach((sk, idx) => { const tid = CONFIG.TEAM_IDS[idx % 4]; buckets[tid].push(sk); updates[`players/${sk}/teamId`] = tid; updates[`players/${sk}/isCaptain`] = false; });
       CONFIG.TEAM_IDS.forEach(tid => {
         const list = buckets[tid];
-        if (list.length > 0) { const capKey = list[Math.floor(Math.random() * list.length)]; updates[`players/${capKey}/isCaptain`] = true; updates[`teams/${tid}/captainSeat`] = capKey; }
+        if (list.length > 0) { const capKey = list[0]; updates[`players/${capKey}/isCaptain`] = true; updates[`teams/${tid}/captainSeat`] = capKey; }
         else updates[`teams/${tid}/captainSeat`] = "";
       });
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
@@ -955,7 +1062,7 @@
       CONFIG.TEAM_IDS.forEach(tid => {
         const members = counts[tid];
         if (members.length > 0 && !members.some(sk => playersData[sk]?.isCaptain)) {
-          const capKey = members[Math.floor(Math.random() * members.length)];
+          const capKey = members[0];
           members.forEach(sk => { updates[`players/${sk}/isCaptain`] = (sk === capKey); });
           updates[`teams/${tid}/captainSeat`] = capKey;
         }
@@ -971,7 +1078,6 @@
       if (p.isCaptain) {
         updates[`players/${seatKey}/isCaptain`] = false;
         if (oldTeamId && teamsData[oldTeamId]?.captainSeat === seatKey) updates[`teams/${oldTeamId}/captainSeat`] = "";
-        alert(`已將「${p.seat} ${p.name}」移至 ${CONFIG.TEAM_LABELS[newTeamId]}，請記得幫 ${CONFIG.TEAM_LABELS[oldTeamId]} 另行指定小隊長！`);
       }
       await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     };
@@ -988,43 +1094,61 @@
       const nextIdx = Number(roomState.roundId || 0);
       if (nextIdx >= CONFIG.MISSIONS.length) { await teacherSetPhase("BONUS_BAT"); return; }
       const m = CONFIG.MISSIONS[nextIdx];
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update({ roundId: m.roundId, phase: "CLUE_MAP", targetZoneId: m.targetZoneId, revealed: false });
+      const updates = {
+        "state/roundId": m.roundId,
+        "state/phase": "CLUE_MAP",
+        "state/targetZoneId": m.targetZoneId,
+        "state/revealed": false
+      };
+      // 第 1–2(slot 0)、3–4(slot 1)、5–6(slot 2)、7(slot 3) 輪換小隊長
+      if (m.roundId === 1 || m.roundId === 3 || m.roundId === 5 || m.roundId === 7) {
+        const slot = Math.floor((m.roundId - 1) / 2);
+        Object.assign(updates, buildCaptainRotationUpdates(slot));
+        if (m.roundId > 1) showCenterToast("ok", `🔄 第 ${m.roundId} 關開始！<br/>各組已自動輪換新小隊長`);
+      }
       CONFIG.TEAM_IDS.forEach(t => {
-        fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update({ selectedZoneId: "", mood: "thinking", doneInRound: false });
+        updates[`teams/${t}/selectedZoneId`] = "";
+        updates[`teams/${t}/mood`] = "thinking";
+        updates[`teams/${t}/doneInRound`] = false;
+        updates[`teams/${t}/votes`] = null;
       });
+      await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(updates);
     }
 
     async function teacherSetPhase(phase) {
       playSFX("click");
-      const upd = { phase, revealed: false };
-      if (phase === "BONUS_BAT") upd.puzzleCount = Math.max(Number(roomState.puzzleCount || 0), 7);
-      if (phase === "WATER_GUARD") upd.puzzleCount = Math.max(Number(roomState.puzzleCount || 0), 8);
-      if (phase === "PLAZA_GATHER") { upd.puzzleCount = 9; upd.revealed = true; fireConfetti(); playSFX("victory"); }
-      await fbDb.ref(`waterworks_rooms/${currentRoom}/state`).update(upd);
+      const upd = { "state/phase": phase, "state/revealed": false };
+      if (phase === "BONUS_BAT") upd["state/puzzleCount"] = Math.max(Number(roomState.puzzleCount || 0), 7);
+      if (phase === "WATER_GUARD") upd["state/puzzleCount"] = Math.max(Number(roomState.puzzleCount || 0), 8);
+      if (phase === "PLAZA_GATHER") { upd["state/puzzleCount"] = 9; upd["state/revealed"] = true; fireConfetti(); playSFX("victory"); }
       CONFIG.TEAM_IDS.forEach(t => {
-        const tu = { mood: phase === "PLAZA_GATHER" ? "happy" : "thinking", doneInRound: false };
-        if (phase === "PLAZA_GATHER") tu.currentNodeId = "zone_plaza";
-        fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${t}`).update(tu);
+        upd[`teams/${t}/mood`] = phase === "PLAZA_GATHER" ? "happy" : "thinking";
+        upd[`teams/${t}/doneInRound`] = false;
+        upd[`teams/${t}/votes`] = null;
+        if (phase === "PLAZA_GATHER") upd[`teams/${t}/currentNodeId`] = "zone_plaza";
       });
+      await fbDb.ref(`waterworks_rooms/${currentRoom}`).update(upd);
     }
 
     function handleTeacherEvent(ev) {
       if (!ev || !ev.teamId) return;
       const tRef = fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${ev.teamId}`);
       const curScore = teamsData[ev.teamId]?.score || 0;
+      const curErr = teamsData[ev.teamId]?.errCount || 0;
       if (ev.type === "LOCATE_PIN") {
         const isOk = ev.selectedZoneId === roomState.targetZoneId;
         tRef.update({
           selectedZoneId: ev.selectedZoneId,
           currentNodeId: isOk ? ev.selectedZoneId : (teamsData[ev.teamId]?.currentNodeId || "zone_a_filter"),
           score: curScore + (isOk ? 10 : 0),
-          mood: isOk ? "happy" : "encourage",
+          errCount: curErr + (isOk ? 0 : 1),
+          mood: isOk ? "happy" : "thinking",
           doneInRound: true
         });
       } else if (ev.type === "MATH_OK") {
         tRef.update({ score: curScore + 10, mood: "happy" });
       } else if (ev.type === "MATH_ERR") {
-        tRef.update({ mood: "encourage" });
+        tRef.update({ mood: "thinking", errCount: curErr + 1 });
       } else if (ev.type === "BAT_DONE") {
         tRef.update({ score: curScore + 20, currentNodeId: "zone_bat", mood: "happy", doneInRound: true });
       } else if (ev.type === "GUARD_OK") {
@@ -1062,7 +1186,7 @@
           document.getElementById("studentJoinGate").classList.add("hidden");
           document.getElementById("studentRoot").classList.remove("hidden");
           roomRef.child("state").on("value", s => { roomState = s.val() || {}; renderStudent(); });
-          roomRef.child("teams").on("value", s => { teamsData = s.val() || {}; renderRpgCharacters("studentParkMap"); updateStudentScore(); });
+          roomRef.child("teams").on("value", s => { teamsData = s.val() || {}; renderRpgCharacters("studentParkMap"); renderVoteHalos("studentParkMap"); updateStudentScore(); });
           roomRef.child("players").on("value", s => {
             playersData = s.val() || {};
             const me = playersData[mySeatKey];
@@ -1095,7 +1219,7 @@
         const members = Object.entries(playersData).filter(([, p]) => p?.teamId === tid);
         const chips = members.length
           ? members.map(([sk, p]) => {
-              const capBadge = p.isCaptain ? `<span class="badge badge-cap">👑 小隊長</span>` : "";
+              const capBadge = p.isCaptain ? `<span class="badge badge-cap">👑 本輪隊長</span>` : "";
               const ctrl = isTeacher
                 ? `<span style="display:flex;gap:4px;align-items:center;">
                     <select class="select-sm" onchange="teacherMovePlayerTeam('${sk}', this.value)">${CONFIG.TEAM_IDS.map(opt => `<option value="${opt}" ${opt === tid ? "selected" : ""}>${CONFIG.TEAM_LABELS[opt]}</option>`).join("")}</select>
@@ -1145,10 +1269,10 @@
           const members = Object.values(playersData).filter(p => p?.teamId === t);
           const memText = members.map(p => `${p.isCaptain ? "👑" : ""}${p.seat} ${p.name}`).join("、") || "--";
           const moodBadge = tm.mood === "happy" ? `<span class="badge badge-ok">😄 狀態火熱</span>`
-            : (tm.mood === "encourage" ? `<span class="badge badge-err">😰 答錯需鼓勵</span>` : `<span class="badge badge-wait">😐 討論中</span>`);
+            : `<span class="badge badge-think">💭 正在推理中</span>`;
           const moveStatus = tm.doneInRound
             ? (roomState.revealed ? `✅ 已鎖定 ${CONFIG.ZONES[tm.selectedZoneId || tm.currentNodeId]?.label || ""}` : `🔒 已完成送出`)
-            : `⏳ 作答中…`;
+            : `⏳ 討論作答中…`;
           return `<tr><td><strong style="color:${CONFIG.TEAM_COLORS[t]};">${CONFIG.TEAM_LABELS[t]}</strong></td><td style="text-align:left;font-size:0.8rem;">${memText}</td><td style="font-size:0.8rem;">${moveStatus}</td><td>${moodBadge}</td><td><strong>${tm.score || 0}</strong></td></tr>`;
         }).join("");
         renderPuzzleGrid("tPuzzleGrid", Number(roomState.puzzleCount || 0));
@@ -1162,10 +1286,30 @@
         : `<strong>目前階段：</strong>${phase}`;
     }
 
+    function clearZoneGlows() {
+      document.querySelectorAll("#studentParkMap .zone-hint-glow").forEach(el => el.classList.remove("zone-hint-glow"));
+    }
+
     function renderStudent() {
       const phase = roomState.phase || "LOBBY";
       const tid = getMyTeamId(), cap = isMyCaptain();
-      document.getElementById("rolePill").textContent = tid ? `${CONFIG.TEAM_LABELS[tid]}${cap ? " 👑小隊長" : " 組員"}` : `學生：${mySeat} ${myName}`;
+      const roundKey = `${phase}_${roomState.roundId || 0}`;
+      if (roundKey !== lastRoundKey) {
+        lastRoundKey = roundKey;
+        localMathErrCount = 0;
+        pendingConfirmZoneId = null;
+        document.getElementById("sMapConfirmBar").classList.add("hidden");
+        clearZoneGlows();
+        clearTimeout(hintGlowTimer);
+        if (phase === "CLUE_MAP" && roomState.targetZoneId) {
+          hintGlowTimer = setTimeout(() => {
+            const areaId = CONFIG.ZONES[roomState.targetZoneId]?.areaId;
+            if (areaId) document.getElementById(`studentParkMap_${areaId}`)?.classList.add("zone-hint-glow");
+          }, 30000);
+        }
+      }
+
+      document.getElementById("rolePill").textContent = tid ? `${CONFIG.TEAM_LABELS[tid]}${cap ? " 👑隊長" : " 組員"}` : `學生：${mySeat} ${myName}`;
       document.getElementById("sMyTeamBadge").textContent = tid ? `已選 ${CONFIG.TEAM_LABELS[tid]}` : "尚未選組";
       document.getElementById("modePill").textContent = phase === "LOBBY" ? "等候分組" : (phase === "TEAM_CONFIRM" ? "聚集討論" : (phase === "PLAZA_GATHER" ? "大集合結算" : `第 ${roomState.roundId || 0} 關`));
 
@@ -1187,7 +1331,7 @@
       if (phase === "TEAM_CONFIRM") {
         const myTeamCap = Object.values(playersData).find(p => p?.teamId === tid && p?.isCaptain);
         document.getElementById("sConfirmMyGroup").innerHTML = tid
-          ? `你是 <span style="color:${CONFIG.TEAM_COLORS[tid]};">${CONFIG.TEAM_LABELS[tid]}</span>！${cap ? "<br/><span class='badge badge-cap' style='font-size:1rem;padding:4px 12px;margin-top:6px;'>👑 你是本組小隊長</span>" : `<br/>本組小隊長是：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong>`}`
+          ? `你是 <span style="color:${CONFIG.TEAM_COLORS[tid]};">${CONFIG.TEAM_LABELS[tid]}</span>！${cap ? "<br/><span class='badge badge-cap' style='font-size:1rem;padding:4px 12px;margin-top:6px;'>👑 你是第 1–2 關小隊長</span>" : `<br/>本輪小隊長是：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong>`}`
           : "等待老師分配組別…";
         document.getElementById("sConfirmRosterGrid").innerHTML = buildRosterHtml(false);
         return;
@@ -1195,8 +1339,9 @@
 
       const myTeamCap = Object.values(playersData).find(p => p?.teamId === tid && p?.isCaptain);
       document.getElementById("sRoleBanner").innerHTML = cap
-        ? `<div class="captain-banner">👑 你是本組小隊長：請與組員討論後，由你點擊地圖與送出答案。</div>`
-        : `<div class="member-banner">👀 組員討論模式｜本組小隊長：<strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : "待指定"}</strong></div>`;
+        ? `<div class="captain-banner">👑 你是本輪小隊長：請看組員在左圖的黃色光圈建議，確認後再出發！</div>`
+        : `<div class="member-banner">🙋 組員建議模式：點左圖地標可以送出黃色光圈建議給隊長 <strong>${myTeamCap ? myTeamCap.seat + " " + myTeamCap.name : ""}</strong>！</div>`;
+      document.getElementById("sVoteTipTag").textContent = cap ? "👀 查看隊友黃色光圈建議" : "🙋 點地標舉手建議這區";
 
       document.getElementById("sPuzzleCount").textContent = roomState.puzzleCount || 0;
       renderPuzzleGrid("sPuzzleGrid", Number(roomState.puzzleCount || 0));
@@ -1216,11 +1361,13 @@
         renderVisual(visual, m.imgKey, m.fallbackNote);
         clue.innerHTML = m.clue;
         hintEl.textContent = m.hint;
+        document.getElementById("sReadClueBtn").onclick = () => readTextAloud(m.title + "。" + stripHtml(m.clue));
         document.getElementById("sReadHintBtn").onclick = () => readTextAloud(m.hint);
         if (m.mathOptions && m.mathOptions.length) {
           const shuffled = seededShuffle(m.mathOptions, `${currentRoom}_${tid}_${m.roundId}`);
-          inter.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">🧮 四年級數學換算挑戰（各組選項順序不同，防互抄！）：</div>` +
-            shuffled.map((o, i) => `<button class="opt-btn" ${cap ? "" : "disabled"} onclick="checkMath(${o.ok}, this)">${o.text}</button>`).join("");
+          const cheatHtml = m.mathCheat ? `<div class="math-cheat"><span>${m.mathCheat}</span></div>` : "";
+          inter.innerHTML = cheatHtml + `<div style="font-weight:800;margin-bottom:6px;">🧮 四年級數學換算挑戰：</div>` +
+            shuffled.map(o => `<button class="opt-btn" ${cap ? "" : "disabled"} onclick="checkMath(${o.ok}, this)">${o.text}</button>`).join("");
         }
       } else if (phase === "BONUS_BAT") {
         phaseTag.textContent = "隱藏加分關｜蝙蝠生態保育";
@@ -1228,6 +1375,7 @@
         renderVisual(visual, "batConservation", "點擊下方 1、2、3 閱讀保育小卡！");
         clue.innerHTML = `已閱讀保育卡：<strong>${scannedHotspots.size} / 3</strong>`;
         hintEl.textContent = "把 3 張保育卡都點開讀完，就會解鎖加分小測驗喔！";
+        document.getElementById("sReadClueBtn").onclick = () => readTextAloud("請點開 1、2、3 三張蝙蝠保育小卡，讀完就能解鎖挑戰題！");
         inter.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button class="btn ${scannedHotspots.has("fort") ? "btn-locked" : "btn-accent"} btn-sm" onclick="openBatCard('fort')">1. 碉堡外觀</button>
           <button class="btn ${scannedHotspots.has("pipe") ? "btn-locked" : "btn-accent"} btn-sm" onclick="openBatCard('pipe')">2. 鑄鐵通氣管</button>
@@ -1243,6 +1391,7 @@
         renderVisual(visual, "waterFlow", "水由高往低流：上游污染 → 中下游一起受害");
         clue.innerHTML = "請勾選出<strong>全部 3 個會污染水源的禁止行為</strong>（保留合法水利建設）！";
         hintEl.textContent = "注意看哪一個是「政府保護水質」的好事，不要誤選喔！";
+        document.getElementById("sReadClueBtn").onclick = () => readTextAloud("請勾選出全部三個會污染水源的禁止行為，保留合法的水利建設！");
         const shuffled = seededShuffle(CONFIG.WATER_GUARD_ITEMS, `${currentRoom}_${tid}_guard`);
         inter.innerHTML = shuffled.map(item =>
           `<button class="opt-btn ${pickedGuards.has(item.id) ? "picked" : ""}" ${!cap || localGuardDone ? "disabled" : ""} onclick="toggleGuard('${item.id}')">${item.text}</button>`
@@ -1250,15 +1399,17 @@
       } else if (phase === "PLAZA_GATHER") {
         phaseTag.textContent = "🎉 RPG 最終大集合";
         title.textContent = "水道廣場大集合：任務圓滿完成！";
-        renderVisual(visual, "memorialPuzzle", "四組小人正在水道廣場歡呼跳躍！");
+        renderVisual(visual, "memorialPuzzle", "四支動物小隊正在水道廣場歡呼跳躍！");
         clue.innerHTML = "看看下方完整揭曉的百年水道紀念圖，記得按下下載保存當獎勵喔！";
         hintEl.textContent = "今天大家都是最棒的水道守護小隊！";
         renderAwards("sAwardGrid");
         fireConfetti();
       }
       renderRpgCharacters("studentParkMap");
+      renderVoteHalos("studentParkMap");
     }
 
+    function stripHtml(html) { const d = document.createElement("div"); d.innerHTML = html; return d.textContent || ""; }
     function readTextAloud(text) {
       playSFX("click");
       if ("speechSynthesis" in window) {
@@ -1277,7 +1428,10 @@
         pushStudentEvent({ type: "MATH_OK" });
       } else {
         playSFX("err");
-        showCenterToast("err", "❌ 單位換算再檢查一下！<br/>1 公尺＝100 公分、1000 公斤＝1 公噸");
+        const m = CONFIG.MISSIONS.find(x => x.roundId === roomState.roundId);
+        const stepHint = (m?.mathHints && m.mathHints[Math.min(localMathErrCount, m.mathHints.length - 1)]) || "再檢查一次單位換算喔！";
+        localMathErrCount++;
+        showCenterToast("err", `❌ 差一點點！<br/><span style="font-size:0.95rem;">${stepHint}</span>`, 2800);
         pushStudentEvent({ type: "MATH_ERR" });
       }
     };
@@ -1287,6 +1441,7 @@
       const c = CONFIG.BAT_CARDS[key];
       document.getElementById("batModalTitle").textContent = c.title;
       document.getElementById("batModalBody").innerHTML = c.body;
+      document.getElementById("batModalReadBtn").onclick = () => readTextAloud(c.title + "。" + stripHtml(c.body));
       document.getElementById("batInfoModal").classList.remove("hidden");
       renderStudent();
     };
@@ -1324,11 +1479,10 @@
       }
     };
 
-    // RPG 小人渲染（學生端作答中暗蓋其他組，公布結果後全班揭曉）
+    // === 渲染可愛動物小隊代表角色（狐狸/水獺/青蛙/蝙蝠） ===
     function renderRpgCharacters(svgId) {
-      const layer = document.getElementById(`${svgId}_rpgLayer`);
-      if (!layer) return;
-      const offsets = { T1: [-20, -20], T2: [20, -20], T3: [-20, 18], T4: [20, 18] };
+      const layer = document.getElementById(`${svgId}_rpgLayer`); if (!layer) return;
+      const offsets = { T1: [-22, -22], T2: [22, -22], T3: [-22, 20], T4: [22, 20] };
       const isTeacher = svgId === "teacherParkMap";
       const isFinal = roomState.phase === "PLAZA_GATHER";
       const myTid = getMyTeamId();
@@ -1341,7 +1495,10 @@
         if (!g) {
           g = document.createElementNS("http://www.w3.org/2000/svg", "g");
           g.setAttribute("id", `${svgId}_tok_${t}`);
-          g.innerHTML = `<circle r="11" fill="${CONFIG.TEAM_COLORS[t]}" stroke="#fff" stroke-width="2.2"/><text y="4" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${t.replace("T","")}</text>`;
+          g.innerHTML = `<g class="tok-body">
+            <circle r="15" fill="${CONFIG.TEAM_COLORS[t]}" stroke="#fff" stroke-width="2.5" filter="url(#${svgId}_shadow)"/>
+            <text y="6" font-size="16" text-anchor="middle">${CONFIG.TEAM_EMOJIS[t]}</text>
+          </g>`;
           layer.appendChild(g);
         }
         g.setAttribute("class", `rpg-token ${isFinal ? "rpg-bounce" : ""}`);
@@ -1350,28 +1507,86 @@
       });
     }
 
+    // === 渲染組員建議「淡淡黃色光圈＋小數字徽章」 ===
+    function renderVoteHalos(svgId) {
+      const layer = document.getElementById(`${svgId}_voteLayer`); if (!layer) return;
+      layer.innerHTML = "";
+      const myTid = getMyTeamId();
+      if (!myTid || roomState.phase !== "CLUE_MAP") return;
+      const votes = teamsData[myTid]?.votes || {};
+      const counts = {};
+      Object.values(votes).forEach(zid => { if (zid) counts[zid] = (counts[zid] || 0) + 1; });
+
+      Object.entries(counts).forEach(([zid, cnt]) => {
+        const z = CONFIG.ZONES[zid]; if (!z) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("transform", `translate(${z.x},${z.y})`);
+        g.innerHTML = `
+          <circle class="vote-halo" r="29" />
+          <rect x="-26" y="-42" width="52" height="17" rx="8" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+          <text y="-30" font-size="10" font-weight="800" fill="#713f12" text-anchor="middle">💡${cnt}人建議</text>
+        `;
+        layer.appendChild(g);
+      });
+    }
+
     function updateStudentScore() {
       const tid = getMyTeamId();
       document.getElementById("sTeamScore").textContent = `得分：${(tid && teamsData[tid]?.score) || 0}`;
     }
 
+    // 地圖互動：組員點選送出建議光圈／隊長點選先跳出兩段式確認
     document.querySelectorAll("#studentParkMap .pin-group").forEach(g => {
       g.addEventListener("click", () => {
         if (myRole !== "student") return;
-        if (!isMyCaptain()) { playSFX("err"); showCenterToast("err", "請提醒本組 👑 小隊長點擊地圖喔！"); return; }
         const zId = g.dataset.id;
-        playSFX("walk");
+        const tid = getMyTeamId();
+        if (!tid) return;
+
+        // 組員模式：發送建議光圈給小隊長看
+        if (!isMyCaptain()) {
+          playSFX("click");
+          fbDb.ref(`waterworks_rooms/${currentRoom}/teams/${tid}/votes/${mySeatKey}`).set(zId).catch(() => {});
+          showCenterToast("ok", `🙋 已建議「${CONFIG.ZONES[zId].label}」<br/>隊長地圖已亮起黃色光圈！`, 1400);
+          return;
+        }
+
+        // 大集合直接會合
         if (roomState.phase === "PLAZA_GATHER" && zId === "zone_plaza") {
           playSFX("victory"); showCenterToast("ok", "🎉 已抵達水道廣場！與全班會合！");
           pushStudentEvent({ type: "GATHER_JOIN" }); return;
         }
+
+        // 主線關卡：兩段式確認（防誤觸）
         if (roomState.phase === "CLUE_MAP") {
-          pushStudentEvent({ type: "LOCATE_PIN", selectedZoneId: zId });
-          if (zId === roomState.targetZoneId) { playSFX("ok"); showCenterToast("ok", `🎯 定位正確！+10 分<br/>已抵達「${CONFIG.ZONES[zId].label}」`); }
-          else { playSFX("err"); showCenterToast("err", `❌ 這裡是「${CONFIG.ZONES[zId].label}」<br/>再對照提示卡看看！`); }
+          playSFX("click");
+          pendingConfirmZoneId = zId;
+          document.getElementById("sMapConfirmText").innerHTML = `確定要移動到 <strong>【${CONFIG.ZONES[zId].label}】</strong> 嗎？`;
+          document.getElementById("sMapConfirmBar").classList.remove("hidden");
         }
       });
     });
+
+    document.getElementById("sMapCancelBtn").onclick = () => {
+      playSFX("click");
+      pendingConfirmZoneId = null;
+      document.getElementById("sMapConfirmBar").classList.add("hidden");
+    };
+    document.getElementById("sMapGoBtn").onclick = () => {
+      if (!pendingConfirmZoneId || !isMyCaptain()) return;
+      const zId = pendingConfirmZoneId;
+      pendingConfirmZoneId = null;
+      document.getElementById("sMapConfirmBar").classList.add("hidden");
+      playSFX("walk");
+      pushStudentEvent({ type: "LOCATE_PIN", selectedZoneId: zId });
+      if (zId === roomState.targetZoneId) {
+        playSFX("ok");
+        showCenterToast("ok", `🎯 定位正確！+10 分<br/>已抵達「${CONFIG.ZONES[zId].label}」`);
+      } else {
+        playSFX("err");
+        showCenterToast("err", `💭 這裡是「${CONFIG.ZONES[zId].label}」<br/>下回再對照提示卡看看喔！`);
+      }
+    };
 
     boot();
   </script>
