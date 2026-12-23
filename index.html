@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>百年水道緊急修復與生態守護戰｜四年級連線版 v7.1</title>
+  <title>百年水道緊急修復與生態守護戰｜四年級連線版 v7.2</title>
   <!-- Tone.js 音效庫 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
   <!-- Firebase Compat SDK -->
@@ -162,26 +162,47 @@
       object-fit: contain;
     }
 
-    /* === v7.1 教師端：拉大上半部地圖與榮譽榜、下方滿版 18 片橫幅拼圖 === */
+    /* === v7.2 教師端：一屏免滑動（100dvh）＋ 暖米紙底 #F6F1E3 零黑邊 === */
+    #teacherRoot.play-mode-active {
+      height: calc(100dvh - 58px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+    #teacherRoot.play-mode-active > .card:first-child {
+      flex: 0 0 auto;
+      margin-bottom: 0;
+    }
+
+    /* 階段一：平時闖關（左 70% 大地圖 + 右 30% 狀態表與縮小拼圖卡） */
     .teacher-play-grid {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1.48fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.95fr 1fr;
+      gap: 8px;
       align-items: stretch;
     }
+    .teacher-play-grid > .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      background: #f6f1e3;
+    }
     .teacher-map-stage {
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
-      height: 58vh;
-      min-height: 290px;
-      max-height: 560px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 12px;
       overflow: hidden;
-      border: 2px solid #94a3b8;
-      background: #dcefe6;
-      box-shadow: inset 0 0 14px rgba(15, 76, 92, 0.08);
+      border: 2px solid #cbd5e1;
+      background: #f6f1e3;
     }
     .teacher-map-stage svg.park-map {
       width: 100%;
@@ -192,16 +213,80 @@
     .teacher-side-panel {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-height: 0;
+      overflow-y: auto;
     }
 
+    /* 階段一右側：縮小版拼圖進度卡（點擊可彈窗放大） */
+    .mini-puzzle-card {
+      background: #f6f1e3;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 6px 8px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease;
+    }
+    .mini-puzzle-card:hover { transform: scale(1.015); }
+    .mini-puzzle-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+    .mini-puzzle-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0e7490, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* 階段二（選項 B）：破關結算上下雙主視覺（地圖 + 18片拼圖同時保留、一頁塞滿） */
+    .teacher-play-grid.final-split-mode {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      grid-template-rows: 1fr;
+      gap: 8px;
+    }
+    .banner-puzzle-card {
+      flex: 0 0 auto;
+      background: #f6f1e3;
+      border-radius: var(--radius);
+      padding: 6px 10px 8px;
+      box-shadow: var(--shadow);
+      margin-top: 0;
+      border: 2px solid #d6cbb5;
+    }
+    .banner-puzzle-stage {
+      width: 100%;
+      max-height: 29vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f6f1e3;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .banner-puzzle-svg {
+      height: 100%;
+      max-height: 28vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .puzzle-piece-g { transform-box: fill-box; transform-origin: center; }
+    .puzzle-piece-g.just-unlocked { animation: puzzleUnlockPop 1.2s ease forwards; }
+
     @media (max-width: 900px) {
-      .grid-2, .teacher-play-grid {
+      #teacherRoot.play-mode-active { height: auto; overflow: visible; }
+      .grid-2, .teacher-play-grid, .teacher-play-grid.final-split-mode {
         grid-template-columns: 1fr;
         height: auto;
       }
-      .teacher-map-stage { height: auto; }
+      .teacher-map-stage { min-height: 260px; }
     }
 
     .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 12px 0; }
@@ -394,41 +479,6 @@
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
     }
 
-    /* 教師端專屬：下方 2 列 × 9 欄 ＝ 18 片左右拉滿無黑邊橫幅拼圖 */
-    .banner-puzzle-card {
-      flex: 0 0 auto;
-      background: #ffffff;
-      border-radius: var(--radius);
-      padding: 6px 0 0;
-      box-shadow: var(--shadow);
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .banner-puzzle-card > div:first-child {
-      padding: 0 12px 4px;
-    }
-    .banner-puzzle-stage {
-      width: 100%;
-      max-width: 100%;
-      aspect-ratio: 9 / 2;
-      height: auto;
-      padding: 0;
-      margin: 0;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      overflow: hidden;
-      display: block;
-    }
-    .banner-puzzle-svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .puzzle-piece-g { transform-box: fill-box; transform-origin: center; }
-    .puzzle-piece-g.just-unlocked { animation: puzzleUnlockPop 1.2s ease forwards; }
-
     /* 全版紀念明信片 Modal（所見即所得 Canvas） */
     .full-photo-modal {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92);
@@ -490,6 +540,15 @@
     <div class="qr-modal-card" style="max-width:94vw;width:auto;padding:12px;background:#f6f1e3;" onclick="event.stopPropagation()">
       <img id="imgZoomTarget" alt="放大檢視" style="max-width:90vw;max-height:80vh;border-radius:10px;display:block;object-fit:contain;" />
       <button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="closeImgZoom()">縮小返回</button>
+    </div>
+  </div>
+
+  <!-- 教師端：階段一點擊縮小拼圖卡後的放大預覽彈窗 -->
+  <div id="puzzleZoomModal" class="qr-modal-bg hidden" onclick="closePuzzlePreviewModal()">
+    <div class="qr-modal-card" style="max-width:94vw;width:auto;padding:14px;background:#f6f1e3;" onclick="event.stopPropagation()">
+      <div style="font-weight:900;color:var(--primary-dark);margin-bottom:8px;">🧩 百年水道 18 片紀念拼圖（已解鎖 <span id="pzModalNum">0</span> / 18）</div>
+      <div id="puzzleZoomMount" style="max-width:90vw;max-height:70vh;display:flex;justify-content:center;align-items:center;"></div>
+      <button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="closePuzzlePreviewModal()">縮小返回地圖</button>
     </div>
   </div>
 
@@ -669,6 +728,16 @@
               </thead>
               <tbody id="tTeamTableBody"></tbody>
             </table>
+          </div>
+          <!-- 階段一右側：縮小版拼圖進度卡（點擊可彈出放大預覽） -->
+          <div id="tMiniPuzzleCard" class="mini-puzzle-card" onclick="openPuzzlePreviewModal()" title="點擊放大預覽 18 片拼圖">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;font-weight:900;color:var(--primary-dark);">
+              <span>🧩 拼圖進度：<span id="tMiniPuzzleNum">0</span> / 18</span>
+              <span style="font-size:0.72rem;color:var(--accent);">🔍 點擊放大</span>
+            </div>
+            <div class="mini-puzzle-bar">
+              <div class="mini-puzzle-fill" id="tMiniPuzzleFill" style="width:0%;"></div>
+            </div>
           </div>
           <!-- 結算階段改在右側顯示榮譽榜 -->
           <div id="tFinalAwardCard" class="card hidden" style="margin-bottom:0;flex:1;">
@@ -855,7 +924,7 @@
           mathOptions: [
             { text: "10 公尺（125 × 8 ＝ 1000 公分 ＝ 10 公尺）", ok: true },
             { text: "100 公尺（125 × 8 ＝ 1000 公分 ＝ 100 公尺）", ok: false },
-            { text: "1 公尺（125 × 8 ＝ 100 公分 ＝ 1 公尺）", ok: false }
+            { text: "1 公尺（125 × 8 ＝ 1000 公分 ＝ 1 公尺）", ok: false }
           ]
         },
         {
@@ -1066,7 +1135,7 @@
       });
     }
 
-    // === v7.1：產生 SVG 真實凹凸 2 列 × 9 欄 ＝ 18 片滿版橫幅拼圖 ===
+    // === v7.2：產生 SVG 真實凹凸 2 列 × 9 欄 ＝ 18 片橫幅拼圖（支援縮小卡＋放大彈窗＋結算橫幅） ===
     function buildJigsawGridPath(r, c, rows, cols, w, h) {
       const pw = w / cols;
       const ph = h / rows;
@@ -1095,19 +1164,10 @@
     }
 
     let lastRenderedPuzzleCount = 0;
-    function renderBannerPuzzle(unlockedCount) {
-      const mount = document.getElementById("tBannerPuzzleMount");
-      const numEl = document.getElementById("tBannerPuzzleNum");
-      if (!mount) return;
-      const clamped = Math.max(0, Math.min(CONFIG.PUZZLE_TOTAL, Number(unlockedCount || 0)));
-      if (numEl) numEl.textContent = clamped;
-
-      const W = 1080, H = 240;
+    function buildPuzzleSvgString(clamped, prevCount) {
+      const W = 1080, H = 460;
       const rows = CONFIG.PUZZLE_ROWS, cols = CONFIG.PUZZLE_COLS;
       const defs = [], pieces = [];
-      const prevCount = lastRenderedPuzzleCount;
-      lastRenderedPuzzleCount = clamped;
-
       let idx = 0;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -1117,22 +1177,55 @@
           const isNew = isOpen && idx >= prevCount;
           if (isOpen) {
             pieces.push(`<g class="puzzle-piece-g ${isNew ? "just-unlocked" : ""}">
-              <image href="${CONFIG.ASSETS.memorialBanner}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#jigsawClip_${idx})" />
+              <image href="${CONFIG.ASSETS.memorialBanner}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" clip-path="url(#jigsawClip_${idx})" />
               <path d="${p}" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.6" />
             </g>`);
           } else {
             const cx = c * (W / cols) + (W / cols) / 2;
             const cy = r * (H / rows) + (H / rows) / 2;
             pieces.push(`<g class="puzzle-piece-g">
-              <path d="${p}" fill="#1e293b" stroke="#475569" stroke-width="2.2" />
-              <text x="${cx}" y="${cy + 7}" fill="#94a3b8" font-size="20" font-weight="900" text-anchor="middle">🔒 ${idx + 1}</text>
+              <path d="${p}" fill="#334155" stroke="#64748b" stroke-width="2.2" />
+              <text x="${cx}" y="${cy + 7}" fill="#cbd5e1" font-size="22" font-weight="900" text-anchor="middle">🔒 ${idx + 1}</text>
             </g>`);
           }
           idx++;
         }
       }
-      mount.innerHTML = `<svg class="banner-puzzle-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${defs.join("")}</defs>${pieces.join("")}</svg>`;
+      return `<svg class="banner-puzzle-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>${defs.join("")}</defs>${pieces.join("")}</svg>`;
     }
+
+    function renderBannerPuzzle(unlockedCount) {
+      const clamped = Math.max(0, Math.min(CONFIG.PUZZLE_TOTAL, Number(unlockedCount || 0)));
+      const prevCount = lastRenderedPuzzleCount;
+      lastRenderedPuzzleCount = clamped;
+
+      const numEl = document.getElementById("tBannerPuzzleNum");
+      const miniNumEl = document.getElementById("tMiniPuzzleNum");
+      const miniFillEl = document.getElementById("tMiniPuzzleFill");
+      const modalNumEl = document.getElementById("pzModalNum");
+      if (numEl) numEl.textContent = clamped;
+      if (miniNumEl) miniNumEl.textContent = clamped;
+      if (modalNumEl) modalNumEl.textContent = clamped;
+      if (miniFillEl) miniFillEl.style.width = `${Math.round((clamped / CONFIG.PUZZLE_TOTAL) * 100)}%`;
+
+      const svgHtml = buildPuzzleSvgString(clamped, prevCount);
+      const mount = document.getElementById("tBannerPuzzleMount");
+      if (mount) mount.innerHTML = svgHtml;
+      const zoomMount = document.getElementById("puzzleZoomMount");
+      if (zoomMount && !document.getElementById("puzzleZoomModal")?.classList.contains("hidden")) {
+        zoomMount.innerHTML = svgHtml;
+      }
+    }
+
+    window.openPuzzlePreviewModal = () => {
+      playSFX("click");
+      const clamped = Math.max(0, Math.min(CONFIG.PUZZLE_TOTAL, Number(roomState.puzzleCount || 0)));
+      document.getElementById("puzzleZoomMount").innerHTML = buildPuzzleSvgString(clamped, clamped);
+      document.getElementById("puzzleZoomModal").classList.remove("hidden");
+    };
+    window.closePuzzlePreviewModal = () => {
+      document.getElementById("puzzleZoomModal")?.classList.add("hidden");
+    };
 
     // === 所見即所得：生成最終「2×9 18片橫幅拼圖紀念明信片」Canvas DataURL ===
     let lastPostcardDataUrl = "";
@@ -2144,7 +2237,10 @@
       document.getElementById("tLobbyControls").classList.toggle("hidden", !isLobby);
       document.getElementById("tRosterSection").classList.toggle("hidden", !(isLobby || isConfirm));
       document.getElementById("tGamePlayGrid").classList.toggle("hidden", isLobby || isConfirm);
-      document.getElementById("tBannerPuzzleCard").classList.toggle("hidden", isLobby || isConfirm);
+      document.getElementById("teacherRoot").classList.toggle("play-mode-active", !(isLobby || isConfirm));
+      document.getElementById("tGamePlayGrid").classList.toggle("final-split-mode", isFinal);
+      document.getElementById("tMiniPuzzleCard")?.classList.toggle("hidden", isFinal);
+      document.getElementById("tBannerPuzzleCard").classList.toggle("hidden", !isFinal);
       document.getElementById("tMissionPreview").classList.toggle("hidden", isFinal);
       document.getElementById("tStatusTableCard").classList.toggle("hidden", isFinal);
       document.getElementById("tFinalAwardCard").classList.toggle("hidden", !isFinal);
