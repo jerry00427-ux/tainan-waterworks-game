@@ -265,12 +265,20 @@
       font-size: 0.78rem; font-weight: 700; color: #713f12; margin-bottom: 6px;
     }
     .visual-box {
-      border: 1.5px solid #bae6fd; border-radius: 10px; background: #f0f9ff;
-      padding: 5px; text-align: center; margin: 5px 0;
+      border: 1.5px solid #bae6fd; border-radius: 12px; background: #f6f1e3;
+      padding: 6px; text-align: center; margin: 6px 0; position: relative;
     }
     .visual-box img {
-      width: auto; max-width: 100%; max-height: 118px; border-radius: 6px;
+      width: 100%; max-height: 240px; border-radius: 8px;
       object-fit: contain; display: block; margin: 0 auto;
+      cursor: zoom-in; transition: transform 0.15s ease;
+    }
+    .visual-box img:hover { transform: scale(1.01); }
+    .visual-zoom-hint {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(15, 23, 42, 0.72); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; pointer-events: none;
     }
     .opt-btn {
       width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1;
@@ -392,20 +400,20 @@
     }
     .banner-puzzle-stage {
       width: 100%;
-      height: 22vh;
-      min-height: 118px;
-      max-height: 210px;
+      aspect-ratio: 1080 / 460;
+      max-height: 290px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
-      border-radius: 10px;
+      background: #f6f1e3;
+      border: 2px solid #e2d9c5;
+      border-radius: 12px;
       overflow: hidden;
     }
     .banner-puzzle-svg {
       width: 100%;
       height: 100%;
-      max-height: 100%;
       display: block;
     }
     .puzzle-piece-g { transform-box: fill-box; transform-origin: center; }
@@ -464,6 +472,14 @@
       </div>
       <div id="qrZoomImgMount" style="display:flex;justify-content:center;"></div>
       <button class="btn btn-outline" style="margin-top:14px;" onclick="closeQrZoom()">縮小返回</button>
+    </div>
+  </div>
+
+  <!-- 學生端圖片點擊放大燈箱 (Lightbox) -->
+  <div id="imgZoomModal" class="qr-modal-bg hidden" onclick="closeImgZoom()">
+    <div class="qr-modal-card" style="max-width:94vw;width:auto;padding:12px;background:#f6f1e3;" onclick="event.stopPropagation()">
+      <img id="imgZoomTarget" alt="放大檢視" style="max-width:90vw;max-height:80vh;border-radius:10px;display:block;object-fit:contain;" />
+      <button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="closeImgZoom()">縮小返回</button>
     </div>
   </div>
 
@@ -1051,23 +1067,18 @@
       const midX = (x0 + x1) / 2;
       const midY = (y0 + y1) / 2;
 
-      // 決定每條內邊的凹凸方向（奇偶交錯）
-      const topDir = r === 0 ? 0 : (((r - 1) + c) % 2 === 0 ? 1 : -1);    // +1 凸向上 (相對於上方格是向下凸)
+      const topDir = r === 0 ? 0 : (((r - 1) + c) % 2 === 0 ? 1 : -1);
       const rightDir = c === cols - 1 ? 0 : ((r + c) % 2 === 0 ? 1 : -1);
       const botDir = r === rows - 1 ? 0 : ((r + c) % 2 === 0 ? 1 : -1);
       const leftDir = c === 0 ? 0 : ((r + (c - 1)) % 2 === 0 ? 1 : -1);
 
       let d = `M ${x0} ${y0} `;
-      // Top edge
       if (topDir === 0) d += `L ${x1} ${y0} `;
       else d += `L ${midX - tabY} ${y0} C ${midX - tabY} ${y0 + topDir * tabY}, ${midX + tabY} ${y0 + topDir * tabY}, ${midX + tabY} ${y0} L ${x1} ${y0} `;
-      // Right edge
       if (rightDir === 0) d += `L ${x1} ${y1} `;
       else d += `L ${x1} ${midY - tabX} C ${x1 + rightDir * tabX} ${midY - tabX}, ${x1 + rightDir * tabX} ${midY + tabX}, ${x1} ${midY + tabX} L ${x1} ${y1} `;
-      // Bottom edge
       if (botDir === 0) d += `L ${x0} ${y1} `;
       else d += `L ${midX + tabY} ${y1} C ${midX + tabY} ${y1 + botDir * tabY}, ${midX - tabY} ${y1 + botDir * tabY}, ${midX - tabY} ${y1} L ${x0} ${y1} `;
-      // Left edge
       if (leftDir === 0) d += `Z`;
       else d += `L ${x0} ${midY + tabX} C ${x0 + leftDir * tabX} ${midY + tabX}, ${x0 + leftDir * tabX} ${midY - tabX}, ${x0} ${midY - tabX} Z`;
       return d;
@@ -1081,7 +1092,6 @@
       const clamped = Math.max(0, Math.min(CONFIG.PUZZLE_TOTAL, Number(unlockedCount || 0)));
       if (numEl) numEl.textContent = clamped;
 
-      // 貼齊 memorial-banner.jpg 的 21:9 原始比例（約 2.35 : 1），小動物完整顯示不裁切
       const W = 1080, H = 460;
       const rows = CONFIG.PUZZLE_ROWS, cols = CONFIG.PUZZLE_COLS;
       const defs = [], pieces = [];
@@ -1141,7 +1151,6 @@
         loadImg(CONFIG.ASSETS.memorialBanner)
       ]);
 
-      // 1. 上方園區動物合照地圖
       const mapX = 40, mapY = 70, mapW = 1120, mapH = 660;
       ctx.fillStyle = "#e4f3e8";
       ctx.fillRect(mapX, mapY, mapW, mapH);
@@ -1162,7 +1171,6 @@
         ctx.fillText(CONFIG.TEAM_EMOJIS[t], x, y + 2);
       });
 
-      // 2. 中間：完整 21:9 比例紀念橫幅＋2×9（18片）凹凸拼圖線
       const bX = 40, bY = mapY + mapH + 18, bW = 1120, bH = 468;
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(bX - 4, bY - 4, bW + 8, bH + 8);
@@ -1171,7 +1179,6 @@
       ctx.strokeStyle = "rgba(255,255,255,0.78)";
       ctx.lineWidth = 2.4;
       const rows = 2, cols = 9, pw = bW / cols, ph = bH / rows;
-      // 垂直凹凸線
       for (let c = 1; c < cols; c++) {
         for (let r = 0; r < rows; r++) {
           const px = bX + c * pw;
@@ -1185,7 +1192,6 @@
           ctx.stroke();
         }
       }
-      // 中間水平凹凸線
       for (let c = 0; c < cols; c++) {
         const py = bY + ph;
         const px0 = bX + c * pw, px1 = bX + (c + 1) * pw;
@@ -1200,7 +1206,6 @@
       ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
       ctx.strokeRect(bX, bY, bW, bH);
 
-      // 3. 下方簽名列＋四隊徽章＋印章
       const footY = bY + bH + 46;
       ctx.fillStyle = "#1b2a32";
       ctx.font = "900 30px 'Noto Sans TC', sans-serif";
@@ -1376,14 +1381,24 @@
       layer.innerHTML = fogs.join("");
     }
 
+    window.closeImgZoom = () => { document.getElementById("imgZoomModal")?.classList.add("hidden"); };
     function renderVisual(container, imgKey, fallbackText) {
       container.innerHTML = "";
       const url = CONFIG.ASSETS[imgKey] || "";
       if (!url) { appendFallbackSvg(container, fallbackText); return; }
       const img = document.createElement("img");
       img.src = url; img.alt = "現場特徵圖";
+      img.onclick = () => {
+        playSFX("click");
+        document.getElementById("imgZoomTarget").src = url;
+        document.getElementById("imgZoomModal").classList.remove("hidden");
+      };
       img.onerror = () => { container.innerHTML = ""; appendFallbackSvg(container, fallbackText); };
       container.appendChild(img);
+      const hint = document.createElement("div");
+      hint.className = "visual-zoom-hint";
+      hint.textContent = "🔍 點圖放大";
+      container.appendChild(hint);
     }
     function appendFallbackSvg(container, fallbackText) {
       const wrap = document.createElement("div");
@@ -1691,7 +1706,6 @@
         return;
       }
 
-      // 每公布一關，一口氣解鎖 2 片拼圖（共 18 片）
       const nextPuzzle = Math.min(CONFIG.PUZZLE_TOTAL, Number(roomState.puzzleCount || 0) + 2);
       const updates = { "state/revealed": true, "state/puzzleCount": nextPuzzle };
       const correctTeams = [];
